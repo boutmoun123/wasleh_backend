@@ -11,6 +11,8 @@ node_modules
 vendor
 wasla_db
 storage/logs/*
+storage/app/private/*
+storage/app/public/*
 storage/framework/cache/*
 storage/framework/sessions/*
 storage/framework/testing/*

@@ -1,9 +1,15 @@
 <?php
 
 use Illuminate\Cookie\Middleware\EncryptCookies;
-use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Laravel\Sanctum\Http\Middleware\AuthenticateSession;
 use Laravel\Sanctum\Sanctum;
+
+$localHosts = 'localhost,localhost:3000,localhost:5173,127.0.0.1,127.0.0.1:5173,127.0.0.1:8000,[::1]';
+$defaultHosts = (env('APP_ENV', 'production') === 'production' ? '' : $localHosts)
+    .Sanctum::currentApplicationUrlWithPort();
+$statefulHosts = array_map(fn (string $host): string => strtolower(trim($host)),
+    explode(',', (string) env('SANCTUM_STATEFUL_DOMAINS', $defaultHosts)));
 
 return [
 
@@ -18,12 +24,8 @@ return [
     |
     */
 
-    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
-        '%s%s',
-        'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1',
-        Sanctum::currentApplicationUrlWithPort(),
-        // Sanctum::currentRequestHost(),
-    ))),
+    'stateful' => array_values(array_filter($statefulHosts,
+        fn (string $host): bool => preg_match('/\A(?:[a-z0-9.-]+|\[[a-f0-9:]+\])(?::[0-9]+)?\z/', $host) === 1)),
 
     /*
     |--------------------------------------------------------------------------
@@ -50,7 +52,7 @@ return [
     |
     */
 
-    'expiration' => null,
+    'expiration' => 720,
 
     /*
     |--------------------------------------------------------------------------
@@ -81,7 +83,7 @@ return [
     'middleware' => [
         'authenticate_session' => AuthenticateSession::class,
         'encrypt_cookies' => EncryptCookies::class,
-        'validate_csrf_token' => ValidateCsrfToken::class,
+        'validate_csrf_token' => PreventRequestForgery::class,
     ],
 
 ];

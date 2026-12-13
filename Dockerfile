@@ -6,7 +6,7 @@ RUN apt-get update \
         libpq-dev \
         libzip-dev \
         unzip \
-    && docker-php-ext-install -j$(nproc) bcmath intl pdo_pgsql zip \
+    && docker-php-ext-install -j$(nproc) bcmath intl pcntl pdo_pgsql zip \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

@@ -2,10 +2,117 @@ services:
   - type: web
     name: wasleh-backend
     runtime: docker
-    plan: free
+    plan: 0.5c-512mb
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     autoDeployTrigger: commit
+    disk:
+      name: wasla-private-uploads
+      mountPath: /var/www/html/storage/app/private
+      sizeGB: 1
+    envVars:
+      - fromGroup: wasla-runtime
+      - key: APP_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: FRONTEND_URLS
+        sync: false
+      - key: SANCTUM_STATEFUL_DOMAINS
+        sync: false
+      - key: DB_URL
+        fromDatabase:
+          name: wasleh-database
+          property: connectionString
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+
+  - type: worker
+    name: wasla-queue
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerCommand: docker/render-start.sh worker
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: wasla-runtime
+      - key: APP_KEY
+        fromService:
+          name: wasleh-backend
+          type: web
+          envVarKey: APP_KEY
+      - key: APP_HOSTNAME
+        fromService:
+          name: wasleh-backend
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: DB_URL
+        fromDatabase:
+          name: wasleh-database
+          property: connectionString
+      - key: MAIL_HOST
+        fromService:
+          name: wasleh-backend
+          type: web
+          envVarKey: MAIL_HOST
+      - key: MAIL_PORT
+        fromService:
+          name: wasleh-backend
+          type: web
+          envVarKey: MAIL_PORT
+      - key: MAIL_USERNAME
+        fromService:
+          name: wasleh-backend
+          type: web
+          envVarKey: MAIL_USERNAME
+      - key: MAIL_PASSWORD
+        fromService:
+          name: wasleh-backend
+          type: web
+          envVarKey: MAIL_PASSWORD
+      - key: MAIL_FROM_ADDRESS
+        fromService:
+          name: wasleh-backend
+          type: web
+          envVarKey: MAIL_FROM_ADDRESS
+
+  - type: cron
+    name: wasla-scheduler
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerCommand: docker/render-start.sh schedule
+    schedule: "0 * * * *"
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: wasla-runtime
+      - key: WASLA_SCHEDULE_UPLOAD_CLEANUP
+        value: "false"
+      - key: APP_KEY
+        fromService:
+          name: wasleh-backend
+          type: web
+          envVarKey: APP_KEY
+      - key: APP_HOSTNAME
+        fromService:
+          name: wasleh-backend
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: DB_URL
+        fromDatabase:
+          name: wasleh-database
+          property: connectionString
+
+envVarGroups:
+  - name: wasla-runtime
     envVars:
       - key: APP_NAME
         value: WASLA
@@ -13,24 +120,20 @@ services:
         value: production
       - key: APP_DEBUG
         value: "false"
-      - key: APP_KEY
-        generateValue: true
-      - key: FRONTEND_URL
-        sync: false
-      - key: FRONTEND_URLS
-        sync: false
       - key: DB_CONNECTION
         value: pgsql
-      - key: DB_URL
-        fromDatabase:
-          name: wasleh-database
-          property: connectionString
       - key: CACHE_STORE
-        value: array
+        value: database
+      - key: CACHE_LIMITER
+        value: database
       - key: SESSION_DRIVER
         value: database
+      - key: WASLA_PHASE_2_ENABLED
+        value: "true"
       - key: QUEUE_CONNECTION
-        value: sync
+        value: database
+      - key: DB_QUEUE_RETRY_AFTER
+        value: "180"
       - key: FILESYSTEM_DISK
         value: local
       - key: WASLA_PRIVATE_DISK
@@ -40,7 +143,11 @@ services:
       - key: LOG_LEVEL
         value: info
       - key: MAIL_MAILER
-        value: log
+        value: smtp
+      - key: MAIL_TIMEOUT
+        value: "10"
+      - key: MAIL_FROM_NAME
+        value: WASLA
 
 databases:
   - name: wasleh-database

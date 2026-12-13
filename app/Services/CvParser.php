@@ -3,12 +3,17 @@
 namespace App\Services;
 
 use Illuminate\Http\UploadedFile;
+use InvalidArgumentException;
 use RuntimeException;
+use Smalot\PdfParser\Config;
 use Smalot\PdfParser\Parser;
+use Throwable;
 use ZipArchive;
 
 class CvParser
 {
+    private const MAX_DOCX_XML_BYTES = 15 * 1024 * 1024;
+
     public function __construct(private AtsCvAnalyzer $atsAnalyzer) {}
 
     public function parse(UploadedFile $file): array
@@ -17,11 +22,11 @@ class CvParser
         $raw = match ($ext) {
             'pdf' => $this->pdf($file->getRealPath()),
             'docx' => $this->docx($file->getRealPath()),
-            default => throw new RuntimeException('Only PDF and DOCX files are supported.'),
+            default => throw new InvalidArgumentException('Only PDF and DOCX files are supported.'),
         };
         $raw = trim(preg_replace('/[\t ]+/u', ' ', $raw));
         if ($raw === '') {
-            throw new RuntimeException('No selectable text found. Scanned images require OCR and manual entry.');
+            throw new InvalidArgumentException('No selectable text found. Scanned images require OCR and manual entry.');
         }
         preg_match('/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/u', $raw, $email);
         preg_match('/(?<!\d)(?:\+?963|0)?9\d{8}(?!\d)/u', preg_replace('/[\s\-()]/u', '', $raw), $phone);
@@ -54,7 +59,15 @@ class CvParser
             throw new RuntimeException('Install smalot/pdfparser with Composer.');
         }
 
-        return (new Parser)->parseFile($path)->getText();
+        $config = new Config;
+        $config->setRetainImageContent(false);
+        $config->setDecodeMemoryLimit(32 * 1024 * 1024);
+        $config->setMaxNestingDepth(128);
+        try {
+            return (new Parser([], $config))->parseFile($path)->getText();
+        } catch (Throwable) {
+            throw new InvalidArgumentException('Invalid or unsupported PDF content.');
+        }
     }
 
     private function docx(string $path): string
@@ -64,12 +77,19 @@ class CvParser
         }
         $zip = new ZipArchive;
         if ($zip->open($path) !== true) {
-            throw new RuntimeException('Invalid DOCX file.');
+            throw new InvalidArgumentException('Invalid DOCX file.');
         }
-        $xml = $zip->getFromName('word/document.xml');
-        $zip->close();
-        if (! $xml || strlen($xml) > 15 * 1024 * 1024) {
-            throw new RuntimeException('Invalid or oversized DOCX content.');
+        try {
+            $entry = $zip->statName('word/document.xml');
+            if (! $entry || $entry['size'] < 1 || $entry['size'] > self::MAX_DOCX_XML_BYTES) {
+                throw new InvalidArgumentException('Invalid or oversized DOCX content.');
+            }
+            $xml = $zip->getFromName('word/document.xml', self::MAX_DOCX_XML_BYTES + 1);
+        } finally {
+            $zip->close();
+        }
+        if (! $xml || strlen($xml) > self::MAX_DOCX_XML_BYTES || stripos(str_replace("\0", '', $xml), '<!DOCTYPE') !== false) {
+            throw new InvalidArgumentException('Invalid or oversized DOCX content.');
         }
         $dom = new \DOMDocument;
         $previous = libxml_use_internal_errors(true);
@@ -77,7 +97,7 @@ class CvParser
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
         if (! $loaded) {
-            throw new RuntimeException('Malformed DOCX XML.');
+            throw new InvalidArgumentException('Malformed DOCX XML.');
         }
         $xpath = new \DOMXPath($dom);
         $xpath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
@@ -90,6 +110,6 @@ class CvParser
             $paragraphs[] = $content;
         }
 
-        return implode("\n",$paragraphs);
+        return implode("\n", $paragraphs);
     }
 }

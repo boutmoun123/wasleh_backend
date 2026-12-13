@@ -1,0 +1,23 @@
+# Review paths and service account before installation; no secrets belong here.
+[Unit]
+Description=WASLA queue worker
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/wasla/current
+ExecStart=/usr/bin/php artisan queue:work database --queue=default --sleep=3 --tries=3 --timeout=120 --max-time=3600 --no-interaction
+Restart=always
+RestartSec=5
+TimeoutStopSec=180
+KillSignal=SIGTERM
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/wasla/shared/storage
+
+[Install]
+WantedBy=multi-user.target

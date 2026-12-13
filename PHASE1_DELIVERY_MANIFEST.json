@@ -1,0 +1,1475 @@
+{
+  "audit_date": "2026-11-18",
+  "timezone": "Asia/Riyadh",
+  "branch": "release/phase1-local",
+  "head": "9de56b69d60681adbcdf07bc06effa37aa08e763",
+  "decision": "PASS: local Phase 1 backend candidate for review. NOT VERIFIED: operational acceptance. NO-GO for production deployment.",
+  "scope": "Runtime feature disabling; Phase 2 source, tables and dependencies retained",
+  "self_hash_note": "Manifest omits its own recursive hash. Refresh hashes after any further changes.",
+  "test_results": [
+    {
+      "run": "sqlite-full",
+      "tests": 175,
+      "assertions": 1504,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 7,
+      "junit_sha256": "a95628f6331379c1f4001b115e1e5c004a8d18b4a56f0ec6a3f05a37cb80d353",
+      "status": "PASS"
+    },
+    {
+      "run": "sqlite-phase1",
+      "tests": 79,
+      "assertions": 812,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "junit_sha256": "c264a91861f6f609530aa3c372fa81610e6834058ba689197f6265612a40961f",
+      "status": "PASS"
+    },
+    {
+      "run": "mysql-full",
+      "tests": 175,
+      "assertions": 1734,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "junit_sha256": "e664740d62424fa97b28ac1c0461111cdacf275f8121fa1bda90db444c9053de",
+      "status": "PASS"
+    },
+    {
+      "run": "mysql-phase1",
+      "tests": 79,
+      "assertions": 812,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "junit_sha256": "87f2b7a4c736da19f62b74f63c927c86d2dab1c75d1642986b7ebbddc9d819c9",
+      "status": "PASS"
+    }
+  ],
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "a014cdd4a4152084f07a17854669127a65657c966f18b038616e4e7e936005c0",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": ".editorconfig",
+      "sha256": "fe39e0ad06edea8e256e44f1fc4f319a8acfa785a7470af5cf6b9ed12dc34406",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": ".env.example",
+      "sha256": "523684750ad3cceb90add418cf84c8e6b24039ee907faf7ccb104245d36b3675",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "a40eb27ee0b545ca5b5542daaf99fec51f84f23b3766a6353864ef2a115bc51c",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "fc4c213689497dc51ad0fbcba24e089a46151485513e673d7e5b4dfbee692430",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": ".npmrc",
+      "sha256": "e968d1d336604e9986ea31306a4d9e1442f4312fca262f444384baf928d6560e",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "c021f3c389187408992825409ce6c87952298e18c55a35ff7bf229b15393bbfe",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "c021f3c389187408992825409ce6c87952298e18c55a35ff7bf229b15393bbfe",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "7668fdbb64ad2ee9844f0d40e7dff6a877b2ad5f7fdf5a2ecbf53666a6456d74",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Preserve existing repository files; not the Ubuntu MySQL deployment recipe."
+    },
+    {
+      "path": "PHASE1_CHANGES.json",
+      "sha256": "f67258c53f37e8a2d69475e2304561918b5af2773f4d5d6bc5a0ea95bb16dc1f",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "PHASE1_DELIVERY_MANIFEST.json",
+      "sha256": null,
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "PHASE1_FINAL_AUDIT.md",
+      "sha256": "180d408f95c149f42be39af5cfb030b8733c083461edf5e5c69880d17b83eefc",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "PHASE1_RELEASE.md",
+      "sha256": "d91f3823c976225f520dc487cd6639ad7e3f9992c0043323f6791558b1cbd0f9",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "PHASE1_ROUTES.md",
+      "sha256": "65090e158603cf1a1cb8ef2101e2060534f1f1deb256d8afe5a4ca2fc1d32929",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "PHASE1_SECURITY_REMEDIATION_REPORT.md",
+      "sha256": "45494ec0bdaca3bcf68c1fb56739357da0935594f7b22f517f6d0e1ddd4044ba",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Current security remediation and release acceptance report; omit from runtime artifact."
+    },
+    {
+      "path": "README.md",
+      "sha256": "88373b2358de58d04eddbd5ac7b3bf5e7496d27d136c6771b480707e79c3ac61",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "app/Console/Commands/NotifyExpiringWaslaJobs.php",
+      "sha256": "0451023755f56e6ae481ae55e33701d0e2beb1af051f659fc40ebd0b7752d598",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Console/Commands/PromoteWaslaAdmin.php",
+      "sha256": "0e54d2003a84c7d1fb57a13056cb423465e02af378ceb91da3fbf1416ab16362",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Events/ApplicationStatusChanged.php",
+      "sha256": "d71500a8cabf838d00b2dbf93dcafba9d8df63fab450dee06364bfe8962020e6",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Events/ApplicationSubmitted.php",
+      "sha256": "51db1ecdac72ed0072560d8056a106aa7b9b7fee1392fdd59a8b313bea1a12d0",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Events/JobPublished.php",
+      "sha256": "bf3c48e79f3946be4ba32d56be481a69ba038efaae79eeb03c2766d9ef7c9f8e",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/AdminController.php",
+      "sha256": "1aea27c8673007609eea7d8576a8f99564aea68bd2a9b18a90d4c1552cc62378",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/AdminDashboardController.php",
+      "sha256": "ce07d17d5ee9c86bb9f3dcd309a74b429f26760feffad9bcf39760284ec29f73",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/AdminEmployeeController.php",
+      "sha256": "87a2753054cf9d7edc630dc50e6eede255c3430e782221852aeb2ca8ac5e9d7e",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/ApplicationController.php",
+      "sha256": "69583181b5e6e5d2640d233fcf9217749ebdb431bb8bc567e000d767b1d00e0e",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/AuthController.php",
+      "sha256": "1f61d010fe9f4bba283f2f4c2c1db2ca1dca5442905e2824f037e2e2d3fc8d71",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/CandidateController.php",
+      "sha256": "11c3f50ea13f43f5c2b99ae229c1a844c63bee1c9cfc94b5adce28448c87ec90",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/CompanyController.php",
+      "sha256": "69307b1e7e2bd978f65155deae85b9152bed17dc672538b3430fe49c96f04538",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/DiscoveryController.php",
+      "sha256": "28d8d78dec76077208099b3c6c18b00a142e600eb5e1b6aae29477bc7f3cc5cb",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/JobController.php",
+      "sha256": "9c1505bbe57825b1e401aadd7fa2f028845840474519a8896b63f086dc698c90",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/NotificationController.php",
+      "sha256": "363f7d315acc7469749cfdf5fc3fbe35adfe96f40bb0e65e8c38add50a5db2b6",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/ProfileController.php",
+      "sha256": "a60e11c79c4ee6bb42bc809e60154f44797f451cc27d67ee8da729d44399552f",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/ProfileEntryController.php",
+      "sha256": "905837662bf492af8d08028f65780b498dfc2d7fbb287e11c224ff6ed500c14c",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/RecommendationController.php",
+      "sha256": "afbe0481acd81bb1aacc68968e900794f1274dffc3c84cb09aa3ad76d4df121e",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/ReportController.php",
+      "sha256": "517048e6bb5aff6e276fe7a27954d1c81167c8f6ca8f23f07d3cdac652936d2f",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/SeekerDashboardController.php",
+      "sha256": "137a7f96de7ee944384ff45abc2b9d118880defdc96c59a641b09c7c5e705d57",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Api/SubscriptionController.php",
+      "sha256": "d28797f7d55e7c4fddf2efa15a2bfb7325d72b9b1c9628bcbd4ab0faf8433a56",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Controllers/Controller.php",
+      "sha256": "25d1c1ef8e6cc8a376553faacfba2b07d9dfaee9bdbb84f14f77517580e9deb1",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Middleware/EnsureAccountActive.php",
+      "sha256": "beafbb5ddef305fbd993765d76e1e9e89b8e7282584f488f392fed0a9901ba31",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Middleware/EnsureFeatureEnabled.php",
+      "sha256": "d5f9ef94de5a5ab759bfebf6038dbd526436f79741828f8353172dc017ab75aa",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Middleware/EnsurePublishingQuota.php",
+      "sha256": "827fce2d92ee424b8530940014f64f750c87eca6b7882cfc2288c2c11bf1a1ed",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Middleware/EnsureRole.php",
+      "sha256": "098ea28b13bcd5e22f6a9b3bf52b80bde7da16d076cc466ef4937f4cc7ca9796",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Middleware/RequirePreviewAccessKey.php",
+      "sha256": "3ea8ab4e145c016943ca4be28abff2f786ce0fdfc5f7823d5628f40771a00266",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Middleware/TrackSiteVisit.php",
+      "sha256": "52c14b753f55f7aedbb39cfd36dfd66d45bb44916657edbe301883892eaf5064",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Requests/Auth/ChangePasswordRequest.php",
+      "sha256": "aaa3d3d42b55f8411acdaa76175bc07848d1f6fe536fcaa28610f6339d78fb42",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Requests/Auth/ForgotPasswordRequest.php",
+      "sha256": "d501b9d8e1b9f596c2eec398ad1a6a2205eaf42de6bb97a36ac576f6e0953ec7",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Requests/Auth/RegisterRequest.php",
+      "sha256": "15683c2cd6a94094f91082276b83d22331dd22c0ec54415f1b4f33f58e6ba91b",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Requests/Auth/ResetPasswordRequest.php",
+      "sha256": "82ab1d56679159e6edacd8c63cf2282b51d05c9fd6ef39cffcb029d235f051ad",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Http/Requests/Auth/VerifyPasswordResetOtpRequest.php",
+      "sha256": "7cf9c80077fda608e38dff45ad01e1cb07c7c800bf846cf190d666ac8e4a83f7",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Listeners/NotifyApplicant.php",
+      "sha256": "e05bc5089df128043918cab78453aa5fc28de7c3aecf42d952c9eda5a41c1d0b",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Listeners/NotifyCompanyNewApplication.php",
+      "sha256": "b022603dc6652f51313bdcb0905b1aaaeeb74bf05eb34bdec24f1d0be82284cb",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Listeners/NotifyMatchingSeekers.php",
+      "sha256": "25d2ae16340415585bdb3e23b201dcc511f13ed61893da96b3af35a66f95370a",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Mail/PasswordResetOtp.php",
+      "sha256": "1cbef4bf6a7e12d458412104ac4efc33d71479e608b5b5c569ff96e91a20f071",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Mail/VerifyAccountOtp.php",
+      "sha256": "9e398eab3d208598f80b087e0f255f9d539fd4b295a0b1d4c69ca83ac6ecd618",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Models/AbuseReport.php",
+      "sha256": "0311e8907a6f3cb5d5838c8a7b3feae163bd78c7fd29ec0420538e3181906c51",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Models/Application.php",
+      "sha256": "237862ae71f37d23be9651a589d05dee96cf50bb1cb5336318230949865453a8",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Models/ApplicationStatusHistory.php",
+      "sha256": "b07baff231bd029d3422db2575fa8c0e90b6d49d1a183d6f52960a06b9a1b736",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Models/Company.php",
+      "sha256": "75196b8eeadcd3cdd89a3e591c282c89472e94e99365052571180afee15fd1f9",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Models/CompanyDocument.php",
+      "sha256": "833548e7ccf646a062cbdeefdae93384c2446b06d3c3ed21ecd7455a8acccfa0",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Models/JobPost.php",
+      "sha256": "8ae46ec9786d46469ea7430f6a4f5431a0215c428a26477479bea7659de937d9",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Models/JobSeekerProfile.php",
+      "sha256": "812e2a46b431c4777bf8e29d99336a3bcdafca83198c109394a6c1323adcfc6e",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Models/Quota.php",
+      "sha256": "fe7aa1fa87e1cb210ee78ac9236ffa507200be018d00a076c79cabe78400902e",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Models/User.php",
+      "sha256": "9ac79133e0df509fdc45c0502edb7a9751aa590a3a8e1b4e8598103afe231567",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Notifications/WaslaAlert.php",
+      "sha256": "9379b70dfa33034c6ac76d76abb4e6ddedf0cb88cc0f7c8ebd8d465e8172a274",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Providers/AppServiceProvider.php",
+      "sha256": "4a1ed933b7c6d78ec987bb0e7e3b87c7b4f155d89b7caa7a9363c7f11f023b21",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/AdminAccess.php",
+      "sha256": "50ce2031023b4e1c8bda0fb93e5f742da2a4079c78f892ed9c13e14d31bd09c2",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/AdminAudit.php",
+      "sha256": "b1d924a9e20b190274eef1d8bd73a49ed22b4ef998b3db7842b1f213cc468e0f",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/AtsCvAnalyzer.php",
+      "sha256": "0f89707f761111481de6024a7ca9b8fb7602cd725f8766baf1b81d84101c6365",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/ContactGuard.php",
+      "sha256": "1386130af6f48f7f1494a9715a104a22af2e05405d3953c7da08dfdcfd9a68fd",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/CvParser.php",
+      "sha256": "c689097d388d6fded61079fb4685cee1b516b58103976229d96b4af298328350",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/JobAlerts.php",
+      "sha256": "3884a224ec71cd07e2511ddf3860d1e69d949e739b9a11d451e3f0dc2c1f1f8e",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/JobModeration.php",
+      "sha256": "e9e71488133c936e48bde01c7da77d838f0b49c09a03364a615923c1fd2b2809",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/LegacyMigrationGuard.php",
+      "sha256": "c5eb7c572edf2c3569f4ca737295fd127753b772bc0e9a2a151051593d6a511b",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/MatchEngine.php",
+      "sha256": "3238134c0fc9b318361d6979c1427b6e8b2c71579a3dc2466dc69af31ab8ffb5",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/ProfilePresentation.php",
+      "sha256": "2353e17b23752743a3ec10b6b31c0b826ef9dcb5f6ce18b25f3e66fd6bd1cf8f",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/PublishingAllowance.php",
+      "sha256": "29027738c15eac35d5ed61be2bdfbf1bc3c5ee64511984b3ba225828d4f3aea5",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "app/Services/SiteVisits.php",
+      "sha256": "db7807957620dcdb127a8115d2e0536e6d7c9cd6ea726213b0f2180ae3036773",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "artisan",
+      "sha256": "f91a517c0c5d3a904c3f390933964a5e08ec1fc68146882730daac4aca4ffcec",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "boost.json",
+      "sha256": "e5c3f04f9f82e5908e5e7c323ecd7871001fa8c569fd80057f12a58c07edff15",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "bootstrap/app.php",
+      "sha256": "725d1d159c8e4122e7e71603f0aa6cd1ea1f387fa5a16bd87e22ad373e151b68",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "bootstrap/cache/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "bootstrap/providers.php",
+      "sha256": "f720e185207a343d4c19fc99dbb317a4187efbcd7d38a303a695bbdd77ffb943",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "composer.json",
+      "sha256": "ce6814e34968443da5d75da4d4e0b8215df0021a6cafe65112868d23c9680b8d",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "composer.lock",
+      "sha256": "3e4890474a126be5ef2d17bb5adf6ba2c7aee0491136767a651dfa0e3f047bb6",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/app.php",
+      "sha256": "54610331463c76220306526c92eebec9472b21c16093117c3daac232e244d1e8",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/auth.php",
+      "sha256": "c7e204e9785c9f596d66fb884b493f658f2327f157646bdb4088efd6b3a7773f",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/cache.php",
+      "sha256": "9864ed34a51a21074d776fd1627bf5f2f4db9310afa00ac7f12d7f9bc6affbcd",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/cors.php",
+      "sha256": "7f39abdeb3f54454f65cf645060f7233fa475abe7978804dcd6639c043931b79",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/database.php",
+      "sha256": "59982def1cb39883cbe5cba3f973339f0c263a629d122dc874fdcf719811c2a8",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/features.php",
+      "sha256": "7174fbeb3b96bc5d2963b68ce222b57d0f77ee2cc7ca5a97316cb9f36089e37c",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/filesystems.php",
+      "sha256": "ba7060d7a23e490c3ce830656f6d24ad3ccf5b868e3293f2a12e411959dc5635",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/logging.php",
+      "sha256": "beb1ffd0db910f6f0b4f75214c3d5aa385d692733ece8a450f4c169d2c99ce38",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/mail.php",
+      "sha256": "19fe2924eb6a060d568e7a5a00b55fece36fa7a07b32920795d0f5f5f3819a48",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/preview.php",
+      "sha256": "61b44ac5517c879b4740be589f1178c20be20528eff2ab26d00f0ab9d311355c",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/queue.php",
+      "sha256": "3ada6e0cd0e0c8a7d01d0101bc896a06d480d91e5d7449165fe404600c317cb8",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/sanctum.php",
+      "sha256": "f8ae35944312702e9004765c753e16ec8b0cb0a7bcc3f379efa250bfd7a53753",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/services.php",
+      "sha256": "b7ee786ea1adbc92db9f229f479431c94503527c47051da3862eb0e4d7db70aa",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/session.php",
+      "sha256": "64272cfbef6f47c65bf857f1c5b1e853700c0d0278de46b86663fd83ef4aeed8",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "config/wasla.php",
+      "sha256": "cf514368e2fbe56a793524d66ffd848021cb4a4088c04a29cb63417000a003f3",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/.gitignore",
+      "sha256": "e758642d95e83e907e010b6e46b07b3f953c7cef11fe5ebefc2a77b9d7b4d5f7",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "database/factories/UserFactory.php",
+      "sha256": "50bdc543f1b09d1a57260be55ad0e1a68aee4b34f63e1109dc94d9bcd3080526",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Inert autoloaded source; NEVER execute demo seeders in production."
+    },
+    {
+      "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+      "sha256": "10d79883bc08ce46510f9ad8b1830b4d06d586dc56ae2c8bac3b3e491f69a90f",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+      "sha256": "fbb4665e5a977e71df4e74ec75b3c06ca4f17ad0de7138fe9786639189978e77",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+      "sha256": "df4910687180313a14a3f96a8bddd808ae145ed1b107cd772caf865c0dc2b746",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/migrations/2026_11_01_160045_create_personal_access_tokens_table.php",
+      "sha256": "c81ecde85ea5072188c468dcaf79776728b6eb8f684d63fc0d88a4908484ca75",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/migrations/2026_11_01_164105_add_auth_fields_to_users_table.php",
+      "sha256": "9112d9bb5b67577a985bb072a287421c11d4d7bf4fabe66a2dc1ef3465645ae6",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/migrations/2026_11_02_000001_wasla_core_tables.php",
+      "sha256": "8675d9a0f2bfde5fd4d933ce3699659b24400e26b3ff34d65d137c9a23edeb0c",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/migrations/2026_11_02_000002_wasla_jobs_and_reports.php",
+      "sha256": "37f4c107ec1fe5e3a7c2f4d6b71cef6a47456d3b0f64de0bd26ebd81b27436fd",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/migrations/2026_11_07_103342_add_frontend_features_to_wasla.php",
+      "sha256": "93cda22049ba83539e8ed4fdc81a9eb5f68533e6921c4a315bfe9395fcc65c1f",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/migrations/2026_11_10_212024_add_admin_dashboard_features_to_wasla.php",
+      "sha256": "46365141840141181702170c295e4051d7539c1124cd834c40182b717d5fc692",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/migrations/2026_11_11_105345_create_job_notification_receipts_table.php",
+      "sha256": "73418011ee6034cfb6f50b690e65b46750352a131e0c5913be7dba1dc7aff242",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "database/seeders/DatabaseSeeder.php",
+      "sha256": "cf8e4b6e48360218bb5534f66419c955288f78338eb8a3dba9d8ac3394ec3dbc",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Inert autoloaded source; NEVER execute demo seeders in production."
+    },
+    {
+      "path": "docker/compose.mysql-testing.yaml",
+      "sha256": "4e044660cc527f8ac00caf79ed8c1bfe30cdb578272964911b01135f49ed3788",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "docker/compose.testing.yaml",
+      "sha256": "3dd41e33a647d30c821588e5b9dbfa48fde60708d9a0d12a5438d30a6739379a",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "docker/mysql-testing-init.sql",
+      "sha256": "d50437e1d5cdf9851480545e1d4c1139684cbc7cf997a9a2972a9e71f7f5fbaa",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "docker/nginx.phase1.conf",
+      "sha256": "4afbb5760eed8d69f9fa182ccfecaeb4129a37b94031a3921e79c5c043d1b17f",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Reviewed deployment input; Nginx needs approved TLS configuration and worker interpreter must resolve to PHP 8.3."
+    },
+    {
+      "path": "docker/render-start.sh",
+      "sha256": "ea5f5b6a5c9a3f1cbb9d9e33d9808a83b0481264ae2e427dc5d048147e233a99",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Preserve existing repository files; not the Ubuntu MySQL deployment recipe."
+    },
+    {
+      "path": "docker/wasla-queue.service",
+      "sha256": "a981fb38014ca6df1238df504963a0c1fdd4f45f4e7b145d736e713230c4c177",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Reviewed deployment input; Nginx needs approved TLS configuration and worker interpreter must resolve to PHP 8.3."
+    },
+    {
+      "path": "front/Wasla_Admin_Dashboard_Guide.pdf",
+      "sha256": "0be72d191f7e01a4163f2f6a9bd4528c5081e2e43ccb45a1628f52034439a625",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/Wasla_Backend_API_Brief.pdf",
+      "sha256": "9ff8001bf3bb909ac0e419b31842e72899a0ada2cf9a62697761c5059e65a1cc",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_10_2026-11-07_13-11-51.jpg",
+      "sha256": "ac1c58cbb8940e02a8df53b25c3a7e662fd4792af7ff97d373d40c0591ceb211",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_11_2026-11-07_13-11-51.jpg",
+      "sha256": "3856eb296ce8fcd46fc5bfc4c5ced693f3bcb5b7c69995b19e7a73cca69cb622",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_1_2026-11-07_13-11-51.jpg",
+      "sha256": "d64f599fef3419182ba313ce5cf170a1eadef2feb6d3a285de6bda8b500aff5a",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_1_2026-11-10_11-16-36.jpg",
+      "sha256": "74145f539b2e7236d123c222c38510c22ec5d09e7626fbf337a6479377f205b0",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_1_2026-11-10_11-17-36.jpg",
+      "sha256": "74145f539b2e7236d123c222c38510c22ec5d09e7626fbf337a6479377f205b0",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_2_2026-11-07_13-11-51.jpg",
+      "sha256": "99316f136ec41474f3a3e5f1220cbb52a0c7d0294577088794813912880267bd",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_2_2026-11-10_11-16-36.jpg",
+      "sha256": "ad543c8d0010b961c44738fa562b8e1e4f4f1c442398c8e9ff221d4c09a70101",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_2_2026-11-10_11-17-36.jpg",
+      "sha256": "ad543c8d0010b961c44738fa562b8e1e4f4f1c442398c8e9ff221d4c09a70101",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_3_2026-11-07_13-11-51.jpg",
+      "sha256": "edef9f12902f21dd93b29e6b4f9a0e5684125249bfb133538e65c0d7c33c3d43",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_3_2026-11-10_11-16-36.jpg",
+      "sha256": "56be4731761b590f39d523af8ccfbdb21c8c1f6480d43a3da07d6f3720f4dece",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_3_2026-11-10_11-17-36.jpg",
+      "sha256": "56be4731761b590f39d523af8ccfbdb21c8c1f6480d43a3da07d6f3720f4dece",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_4_2026-11-07_13-11-51.jpg",
+      "sha256": "d1f7ad00cce42b3728be64398049578add933d3ce0f61c6ebd08a806cde00ea2",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_4_2026-11-10_11-16-36.jpg",
+      "sha256": "612bf0910aa70e74973fdc041222cd20c3178dc2883ff31ddc1b34e710dc5cde",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_4_2026-11-10_11-17-36.jpg",
+      "sha256": "612bf0910aa70e74973fdc041222cd20c3178dc2883ff31ddc1b34e710dc5cde",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_5_2026-11-07_13-11-51.jpg",
+      "sha256": "7c8fb93ef62fcecac08e5b70874240351c0ecd36ff8eb3fa35c54ceb62053544",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_5_2026-11-10_11-16-36.jpg",
+      "sha256": "3ecdfa0198d98ed77504e35b681235f22264754a6ae409016bfa7b31e609513c",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_5_2026-11-10_11-17-36.jpg",
+      "sha256": "3ecdfa0198d98ed77504e35b681235f22264754a6ae409016bfa7b31e609513c",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_6_2026-11-07_13-11-51.jpg",
+      "sha256": "d1837ecc9b41cc65b9ae7b9c38c2a06db26bba3b2c33f56d16db293a72c0d998",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_6_2026-11-10_11-16-36.jpg",
+      "sha256": "1e8ad517899add14787382eeec8f7951d174cec93e9b85bf252072972129259f",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_6_2026-11-10_11-17-36.jpg",
+      "sha256": "1e8ad517899add14787382eeec8f7951d174cec93e9b85bf252072972129259f",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_7_2026-11-07_13-11-51.jpg",
+      "sha256": "d9125aa43070c82a25ecbc0251226e1a111cac1177498769d0a4de5fc7aefeaf",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_7_2026-11-10_11-16-36.jpg",
+      "sha256": "ad5abf0a677597756abac96a3cff33fd5df8df4f471ddba9d43902c00cbce1fe",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_7_2026-11-10_11-17-36.jpg",
+      "sha256": "ad5abf0a677597756abac96a3cff33fd5df8df4f471ddba9d43902c00cbce1fe",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_8_2026-11-07_13-11-51.jpg",
+      "sha256": "0b16d4c173238644a75bb64c98576b402664f7062c8cce38d1eabc7a42f219e9",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "front/photo_9_2026-11-07_13-11-51.jpg",
+      "sha256": "a322d231d19bd47055157183c5f1e52d68ce28089ad23760e48784a33e98585a",
+      "repository_include": false,
+      "runtime_artifact_include": false,
+      "reason": "Exclude reference PDFs/images from delivery; binary sensitive content not certified; preserve locally."
+    },
+    {
+      "path": "package.json",
+      "sha256": "023d511d768e05b69e8127e18ae0e3d4a2e91702e8dd82917c655e53e5908de5",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "phpunit.mysql.xml",
+      "sha256": "c6cf1c4f25686071a52fbdcc8cd2eeb9d29e2cde73ed7678446f0f69ba52cc0f",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "phpunit.pgsql.xml",
+      "sha256": "41f8d99127682ebc30fdd49f9661e662525f7683d92760683bd80f6d437bab3e",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "phpunit.phase1.mysql.xml",
+      "sha256": "b5d80d6601970d4409c36beeb8f87d26e8847e9e49f929d2b4219c9020d2e9f0",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "phpunit.phase1.xml",
+      "sha256": "1350de13c2380c9f9d109fd8f8a4c9bc1c4374fd6020d9f451ea29aac6ffc655",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "phpunit.xml",
+      "sha256": "16430c377c2abde1e601d7142e864a21ca9befacedac7390e5d54e74d516f9db",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "postman/WASLA-API.postman_collection.json",
+      "sha256": "d5ffe0b7298e49b480c09e097b6e6aa2bfdbcd3802fcf1cdfb9ecb7b8f32bde0",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "postman/WASLA-Local.postman_environment.json",
+      "sha256": "18da76c8cc07aae0e338e5946e2ed1dbc97c0362edc12d20922eb691aaf6ea48",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "public/.htaccess",
+      "sha256": "b7e379c77639fd56144947dbae84c84eb466d9c686ea81f2f013ae85421da923",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "public/favicon.ico",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "public/index.php",
+      "sha256": "eba77cba39695b6bd091fe5211d481f7ebb2ce2d8d26230b5a609465d0a4aff9",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "public/robots.txt",
+      "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "render.yaml",
+      "sha256": "e01b5fe82d20692e5887d001e90fa957e714f6fb46f4c48efa4595c7961927ad",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Preserve existing repository files; not the Ubuntu MySQL deployment recipe."
+    },
+    {
+      "path": "resources/css/app.css",
+      "sha256": "02db84e827e06d8349293e9797eb8d81465e109e91976775964c4bf873b6fab5",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "resources/js/app.js",
+      "sha256": "101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "resources/views/cv/profile.blade.php",
+      "sha256": "8780d80d250095a5666b63ad0e027eeabe0b9221a68f39167833c44d882887d4",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "resources/views/emails/password-reset-otp.blade.php",
+      "sha256": "1d4e8c7cc53b8a0ded36ba15f933fceb3d6f8524a5ea2d1c007615afd5140ffe",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "resources/views/emails/verify-account-otp.blade.php",
+      "sha256": "70ffe688701374b9c567f6410088260cfce1b28d2211cda419c14defaddc96e8",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "resources/views/welcome.blade.php",
+      "sha256": "bdb9bb7d2eecceb3581e429545b6ec96014ccab6d0ae83d4c52930e9a15f7d65",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "routes/api.php",
+      "sha256": "ccab613c1dbb88c8547e5b1df97b01ad0694f1070afc597869f6cde99ae3e937",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "routes/console.php",
+      "sha256": "edf49257d3f79d6cfd6a4c6905cbe56c534cf7c1d18a557afaf455f6cccbc0ba",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "routes/web.php",
+      "sha256": "248c7eeeb43bb61ee4fb6603e52b44843c64f72a841d671bcd41871aab23f970",
+      "repository_include": true,
+      "runtime_artifact_include": true,
+      "reason": "Application runtime source; retain deferred source and shared dependencies."
+    },
+    {
+      "path": "storage/app/.gitignore",
+      "sha256": "993b9e3709d7b5189da331725d1169d79e561a509db2490b722b525073d2d976",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/app/private/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/app/public/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/framework/.gitignore",
+      "sha256": "37bc9570de232e9db87ce530b3e4e2d5fa8d75f3bd587069fd26e2fb4ef1ffa5",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/framework/cache/.gitignore",
+      "sha256": "533853ce8390305dd856510063fdffdd1ae206f24c03b9294542d3cfe5c3e33a",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/framework/cache/data/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/framework/cache/locks/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/framework/sessions/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/framework/testing/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/framework/views/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "storage/logs/.gitignore",
+      "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/AdminDashboardTest.php",
+      "sha256": "e385f4de76b5c987aad7dce53c51b457bbd77581fc6e6929d5287a14e23026e7",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/AdminManagementTest.php",
+      "sha256": "a4c73d4c7758e840228406855064789b9059d3eb58fbc0c63100b2ef98efcf65",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/AtsCvApiTest.php",
+      "sha256": "287ccace5a564374aa2021975a4bce815cbc581324775dbff843375c528ce88f",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/AuthApiTest.php",
+      "sha256": "ff721b3d1db98883e916bf8b2a31db5452e35f7e711da83cdae3a242d41d9bc6",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/DatabaseConcurrencyTest.php",
+      "sha256": "3d839d0d8add435a6e49672c475d4dfcd4ec6e8b80658d12470075759f84a2fd",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/DiscoveryDashboardTest.php",
+      "sha256": "94cd76e776bd6fc7f56cb67b5a087d4928cb6449b8dc8d3b5f332a1d39b31e19",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/ExampleTest.php",
+      "sha256": "aaa4a192fb4aa96d4e81eda06a29968da3d9a73b71026b87a67297e66dd985b8",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/FrontendProfileTest.php",
+      "sha256": "bf856f53c4aac9b129f96c685fef47e6f1dafe67f438399009bff5a5543df66a",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/NotificationReliabilityTest.php",
+      "sha256": "b6b5f8e219134b7c8686c98a7824a373c7fe850a5a49d658cb563da3d0ec4771",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/PhaseOneReleaseTest.php",
+      "sha256": "45c3e75a95d6c1edc0266f82d0da50b35bb7491e7a117c46517b06e5b9d8b7be",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/PhaseOneWorkflowTest.php",
+      "sha256": "5e25ee642dd66fbdfebd079775b81b207761a958709384b67b057a27632d5442",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/PreviewAccessKeyTest.php",
+      "sha256": "ac0ef113a1a220c417fa93dc37567402a6b8bc12ccc89ba5d4a4fa798c6e6585",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/ReliabilityApiTest.php",
+      "sha256": "a4b8b028ecb1fd47751be58067bccebaca6719b22dcf8bb7083e4f6c73f6f8b4",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/SubscriptionApiTest.php",
+      "sha256": "fe5d7844039c6011198ed5f5737a1615499f9e426ce78e69a9f039b17bdc6d9e",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Feature/WaslaApiTest.php",
+      "sha256": "ec4f7d697b83446cb340c9d1b85ea839a6452f50d51f0ac585d3bc9dbf998c6b",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/TestCase.php",
+      "sha256": "3c0a64d846189c17d1d7ca000fed0d44eef6e79ddc49aeb24e387d5b0e794eb2",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Unit/AtsCvAnalyzerTest.php",
+      "sha256": "36862444cd2cce8ef8c801f0a1eb3675497f873ae58527a2fd3709322512349a",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/Unit/ExampleTest.php",
+      "sha256": "ffacae5c1a2a44c809420af5b3b404910da1b12167d58764dac6d10b8ba8cfaf",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "tests/bootstrap.php",
+      "sha256": "82dc33e0df790f6050367f8d456348c659ab2c3633c628136e92a664f6dccf16",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    },
+    {
+      "path": "vite.config.js",
+      "sha256": "f413e14379e2db8b200c63a6326b925f6d47cc0df458c77bfe188cfc23e8081f",
+      "repository_include": true,
+      "runtime_artifact_include": false,
+      "reason": "Repository review, build, development, test or release evidence; omit from runtime artifact."
+    }
+  ],
+  "always_exclude_patterns": [
+    ".env",
+    ".env.* except .env.example for repository only",
+    "auth.json",
+    "*.private.postman_collection.json",
+    "private keys and certificates",
+    "front/**",
+    ".git/**",
+    ".agents/**",
+    ".codex/**",
+    ".claude/**",
+    ".mcp.json",
+    "node_modules/**",
+    "local vendor/**",
+    "storage/**",
+    "bootstrap/cache/*.php",
+    "public/hot",
+    "public/storage",
+    "local databases and dumps",
+    "logs and backups"
+  ],
+  "generated_artifacts": {
+    "vendor/": "Include only Linux-compatible production dependencies built from the reviewed composer.lock with --no-dev, or install on target. Never package local Windows vendor.",
+    "public/build/": "Optional complete CI-built assets and manifest; no Node required on runtime server.",
+    "storage/": "Not in runtime archive. Link to persistent shared storage; preserve private uploads.",
+    ".env": "Not in archive or Git. Link existing securely provisioned shared environment without changing APP_KEY."
+  },
+  "security_remediation": {
+    "report": "PHASE1_SECURITY_REMEDIATION_REPORT.md",
+    "production_advisories_before": 7,
+    "all_advisories_before": 8,
+    "production_advisories_after": 0,
+    "all_advisories_after": 0,
+    "local_platform": "PHP 8.3.36 (ZIP enabled per process); MySQL 8.0.46 in disposable local container",
+    "operational_acceptance": "NOT VERIFIED"
+  }
+}
