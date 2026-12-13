@@ -21,7 +21,6 @@ class RegisterRequest extends FormRequest
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('users', 'email'),
             ],
             'password' => [
                 'required',

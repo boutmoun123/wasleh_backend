@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.0.46
+    ports:
+      - "127.0.0.1::3306"
+    environment:
+      MYSQL_DATABASE: wasla_test_phase1
+      MYSQL_USER: wasla_test
+      MYSQL_PASSWORD: ${TEST_MYSQL_PASSWORD:?Set a temporary test password outside Git}
+      MYSQL_ROOT_PASSWORD: ${TEST_MYSQL_ROOT_PASSWORD:?Set a temporary root password outside Git}
+    tmpfs:
+      - /var/lib/mysql
+    volumes:
+      - ./mysql-testing-init.sql:/docker-entrypoint-initdb.d/testing.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -uwasla_test -e 'SELECT 1' wasla_test_phase1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30

@@ -49,8 +49,12 @@
             "@php artisan dev"
         ],
         "test": [
-            "@php artisan config:clear --ansi @no_additional_args",
-            "@php artisan test"
+            "@php vendor/phpunit/phpunit/phpunit"
+        ],
+        "test:phase1": "@php vendor/phpunit/phpunit/phpunit --configuration phpunit.phase1.xml",
+        "test:mysql": "@php vendor/phpunit/phpunit/phpunit --configuration phpunit.mysql.xml",
+        "test:pgsql": [
+            "@php vendor/phpunit/phpunit/phpunit --configuration phpunit.pgsql.xml"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",

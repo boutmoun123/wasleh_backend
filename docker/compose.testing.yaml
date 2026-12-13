@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "127.0.0.1:55432:5432"
+    environment:
+      POSTGRES_DB: wasla_testing
+      POSTGRES_USER: wasla_test
+      POSTGRES_PASSWORD: wasla_local_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wasla_test -d wasla_testing"]
+      interval: 2s
+      timeout: 2s
+      retries: 20

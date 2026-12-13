@@ -99,6 +99,35 @@ return [
             'sslmode' => env('DB_SSLMODE', 'prefer'),
         ],
 
+        'testing_mysql' => [
+            'driver' => 'mysql',
+            'host' => env('TEST_MYSQL_HOST', '127.0.0.1'),
+            'port' => env('TEST_MYSQL_PORT', '53316'),
+            'database' => env('TEST_MYSQL_DATABASE', 'wasla_test_phase1'),
+            'username' => env('TEST_MYSQL_USERNAME', 'wasla_test'),
+            'password' => env('TEST_MYSQL_PASSWORD'),
+            'unix_socket' => '',
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+        ],
+
+        'testing_pgsql' => [
+            'driver' => 'pgsql',
+            'host' => env('TEST_PGSQL_HOST', '127.0.0.1'),
+            'port' => env('TEST_PGSQL_PORT', '55432'),
+            'database' => env('TEST_PGSQL_DATABASE', 'wasla_testing'),
+            'username' => env('TEST_PGSQL_USERNAME', 'wasla_test'),
+            'password' => env('TEST_PGSQL_PASSWORD', 'wasla_local_test'),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => env('TEST_PGSQL_SSLMODE', 'prefer'),
+        ],
+
         'sqlsrv' => [
             'driver' => 'sqlsrv',
             'url' => env('DB_URL'),

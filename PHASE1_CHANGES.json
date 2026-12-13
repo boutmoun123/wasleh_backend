@@ -1,0 +1,219 @@
+{
+  "date": "2026-11-18",
+  "baseline_head": "9de56b69d60681adbcdf07bc06effa37aa08e763",
+  "branch": "release/phase1-local",
+  "baseline_source_files": 180,
+  "note": "Changes relative to saved pre-task source, not HEAD. This manifest is itself a new documentation file and omits its own checksum. No pre-existing source files were deleted.",
+  "files": [
+    {
+      "path": ".env.example",
+      "change": "modified",
+      "reason": "Document Phase 1 default without modifying the real environment.",
+      "before_sha256": "c2f544659b10ffbe4bf9912e9e22d74a5dae9e08c34fefacab9f51ae4bec8187",
+      "after_sha256": "523684750ad3cceb90add418cf84c8e6b24039ee907faf7ccb104245d36b3675"
+    },
+    {
+      "path": "PHASE1_RELEASE.md",
+      "change": "added",
+      "reason": "Scope, test results, blockers, Git review/rollback and deployment checklist.",
+      "before_sha256": null,
+      "after_sha256": "d91f3823c976225f520dc487cd6639ad7e3f9992c0043323f6791558b1cbd0f9"
+    },
+    {
+      "path": "PHASE1_ROUTES.md",
+      "change": "added",
+      "reason": "Complete generated route inventory and enabled/disabled/mixed classifications.",
+      "before_sha256": null,
+      "after_sha256": "65090e158603cf1a1cb8ef2101e2060534f1f1deb256d8afe5a4ca2fc1d32929"
+    },
+    {
+      "path": "app/Console/Commands/NotifyExpiringWaslaJobs.php",
+      "change": "modified",
+      "reason": "Skip deferred expiry notifications even when invoked directly.",
+      "before_sha256": "0cc942677c1075fdb87ad05a8d22f93633af650b1b468d552dd538a42c3fc79d",
+      "after_sha256": "0451023755f56e6ae481ae55e33701d0e2beb1af051f659fc40ebd0b7752d598"
+    },
+    {
+      "path": "app/Http/Controllers/Api/ProfileEntryController.php",
+      "change": "modified",
+      "reason": "Guard deferred sections on shared profile CRUD entry points.",
+      "before_sha256": "e49cd62f2aa9fe0530e36e150967cbfd7bf08c0146d6deae0c00e5754708d6ca",
+      "after_sha256": "905837662bf492af8d08028f65780b498dfc2d7fbb287e11c224ff6ed500c14c"
+    },
+    {
+      "path": "app/Http/Middleware/EnsureFeatureEnabled.php",
+      "change": "added",
+      "reason": "Fail closed with HTTP 404 for disabled or unknown features.",
+      "before_sha256": null,
+      "after_sha256": "d5f9ef94de5a5ab759bfebf6038dbd526436f79741828f8353172dc017ab75aa"
+    },
+    {
+      "path": "app/Listeners/NotifyMatchingSeekers.php",
+      "change": "modified",
+      "reason": "Prevent enqueue and execution of deferred matching alerts, including stale queued events.",
+      "before_sha256": "bc82a69ccbf578ec087285f51a831c1403b8f80beb27d027e40e1a75ae616087",
+      "after_sha256": "25d2ae16340415585bdb3e23b201dcc511f13ed61893da96b3af35a66f95370a"
+    },
+    {
+      "path": "app/Services/JobAlerts.php",
+      "change": "modified",
+      "reason": "Guard shared matching/expiry alert execution before database access.",
+      "before_sha256": "d84d94bc924b534264aa156b5dbf810ef397f8d67aecd7e78e7a31b059fa08c4",
+      "after_sha256": "3884a224ec71cd07e2511ddf3860d1e69d949e739b9a11d451e3f0dc2c1f1f8e"
+    },
+    {
+      "path": "app/Services/ProfilePresentation.php",
+      "change": "modified",
+      "reason": "Preserve response keys and stored data while hiding deferred fields and calculating core-only completeness.",
+      "before_sha256": "fcc62f2079b5cab8289ba1a118e779736487ecf0ef58493f555e164d8304a32e",
+      "after_sha256": "2353e17b23752743a3ec10b6b31c0b826ef9dcb5f6ce18b25f3e66fd6bd1cf8f"
+    },
+    {
+      "path": "app/Services/SiteVisits.php",
+      "change": "modified",
+      "reason": "Stop analytics side effects from core routes when deferred dashboard is disabled.",
+      "before_sha256": "d3ce36d894ad44313db367e22758a832d1df4387b641dc587349327467288620",
+      "after_sha256": "db7807957620dcdb127a8115d2e0536e6d7c9cd6ea726213b0f2180ae3036773"
+    },
+    {
+      "path": "bootstrap/app.php",
+      "change": "modified",
+      "reason": "Register feature middleware before authentication and implicit model binding.",
+      "before_sha256": "806d0719b60f0cc21d8c1a7367be6de68dace6d16a9c7823a155e67571f21679",
+      "after_sha256": "725d1d159c8e4122e7e71603f0aa6cd1ea1f387fa5a16bd87e22ad373e151b68"
+    },
+    {
+      "path": "composer.json",
+      "change": "modified",
+      "reason": "Safe direct PHPUnit scripts and Phase 1/MySQL test commands; no dependency changes.",
+      "before_sha256": "d3bdb8e796ab9870ec12e9ccd90704fdd77388a2d18c383d850974c21a09d0a3",
+      "after_sha256": "ce6814e34968443da5d75da4d4e0b8215df0021a6cafe65112868d23c9680b8d"
+    },
+    {
+      "path": "config/database.php",
+      "change": "modified",
+      "reason": "Dedicated isolated MySQL testing connection; retain ordinary database configuration.",
+      "before_sha256": "c5101eee7942a9c757bca79e84f0c520d56d7532108d7c36553abcfd30a219e5",
+      "after_sha256": "59982def1cb39883cbe5cba3f973339f0c263a629d122dc874fdcf719811c2a8"
+    },
+    {
+      "path": "config/features.php",
+      "change": "added",
+      "reason": "Central Phase 2 flag mapping, default off, with normalized environment overrides.",
+      "before_sha256": null,
+      "after_sha256": "7174fbeb3b96bc5d2963b68ce222b57d0f77ee2cc7ca5a97316cb9f36089e37c"
+    },
+    {
+      "path": "docker/compose.mysql-testing.yaml",
+      "change": "added",
+      "reason": "Reproducible temporary MySQL 8.0.46 test server with loopback random port and no committed passwords.",
+      "before_sha256": null,
+      "after_sha256": "4e044660cc527f8ac00caf79ed8c1bfe30cdb578272964911b01135f49ed3788"
+    },
+    {
+      "path": "docker/mysql-testing-init.sql",
+      "change": "added",
+      "reason": "Test-only read access to lock contention metadata.",
+      "before_sha256": null,
+      "after_sha256": "d50437e1d5cdf9851480545e1d4c1139684cbc7cf997a9a2972a9e71f7f5fbaa"
+    },
+    {
+      "path": "docker/nginx.phase1.conf",
+      "change": "added",
+      "reason": "Reviewable Ubuntu/PHP-FPM HTTP preflight template; TLS still required.",
+      "before_sha256": null,
+      "after_sha256": "4afbb5760eed8d69f9fa182ccfecaeb4129a37b94031a3921e79c5c043d1b17f"
+    },
+    {
+      "path": "docker/wasla-queue.service",
+      "change": "added",
+      "reason": "Reviewable systemd database queue worker template.",
+      "before_sha256": null,
+      "after_sha256": "a981fb38014ca6df1238df504963a0c1fdd4f45f4e7b145d736e713230c4c177"
+    },
+    {
+      "path": "phpunit.mysql.xml",
+      "change": "added",
+      "reason": "Full regression/concurrency suite on isolated MySQL.",
+      "before_sha256": null,
+      "after_sha256": "c6cf1c4f25686071a52fbdcc8cd2eeb9d29e2cde73ed7678446f0f69ba52cc0f"
+    },
+    {
+      "path": "phpunit.pgsql.xml",
+      "change": "modified",
+      "reason": "Use isolated bootstrap, forced safe settings and explicit full-feature regression mode.",
+      "before_sha256": "2148280aff83f318039a1c599fcdc415eccc9d9136f525a1ecdf9e9372f5351f",
+      "after_sha256": "41f8d99127682ebc30fdd49f9661e662525f7683d92760683bd80f6d437bab3e"
+    },
+    {
+      "path": "phpunit.phase1.mysql.xml",
+      "change": "added",
+      "reason": "Phase 1 default-off suite on isolated MySQL.",
+      "before_sha256": null,
+      "after_sha256": "b5d80d6601970d4409c36beeb8f87d26e8847e9e49f929d2b4219c9020d2e9f0"
+    },
+    {
+      "path": "phpunit.phase1.xml",
+      "change": "added",
+      "reason": "Phase 1 default-off suite on in-memory SQLite.",
+      "before_sha256": null,
+      "after_sha256": "1350de13c2380c9f9d109fd8f8a4c9bc1c4374fd6020d9f451ea29aac6ffc655"
+    },
+    {
+      "path": "phpunit.xml",
+      "change": "modified",
+      "reason": "Use isolated bootstrap, forced safe settings and explicit full-feature regression mode.",
+      "before_sha256": "3cd702a2290b9b7f9504e58907da7095a1abbfa5edfed722105aadc8db5ed725",
+      "after_sha256": "16430c377c2abde1e601d7142e864a21ca9befacedac7390e5d54e74d516f9db"
+    },
+    {
+      "path": "routes/api.php",
+      "change": "modified",
+      "reason": "Apply per-feature backend guards to deferred route entry points.",
+      "before_sha256": "4a398dea06621a29be329e9ce82372fd30f0f1bbb45c2fa79c6ff3429171df14",
+      "after_sha256": "ccab613c1dbb88c8547e5b1df97b01ad0694f1070afc597869f6cde99ae3e937"
+    },
+    {
+      "path": "routes/console.php",
+      "change": "modified",
+      "reason": "Add runtime predicate to deferred hourly expiry task.",
+      "before_sha256": "f818cd49f45667e7d70becac83732c27f409c1317011c6815895e64bef4f20f8",
+      "after_sha256": "edf49257d3f79d6cfd6a4c6905cbe56c534cf7c1d18a557afaf455f6cccbc0ba"
+    },
+    {
+      "path": "tests/Feature/DatabaseConcurrencyTest.php",
+      "change": "modified",
+      "reason": "Extend existing contention tests to MySQL and verify Phase 1 queue delivery after real commits.",
+      "before_sha256": "a97a2d7fa65cea18c20244d5e568af21fd8535d6e56de82d2d38ff67b1474703",
+      "after_sha256": "3d839d0d8add435a6e49672c475d4dfcd4ec6e8b80658d12470075759f84a2fd"
+    },
+    {
+      "path": "tests/Feature/PhaseOneReleaseTest.php",
+      "change": "added",
+      "reason": "Deferred endpoint matrix, no mutations, presentation preservation, events/scheduler and cached-route guards.",
+      "before_sha256": null,
+      "after_sha256": "fa8fcb7e659237957c99fd61d1562b71a44487693075a01319a9ebd4c2a4b207"
+    },
+    {
+      "path": "tests/Feature/PhaseOneWorkflowTest.php",
+      "change": "added",
+      "reason": "Core company verification/quota/hiring/notifications/private CV/moderation and existing entitlement preservation.",
+      "before_sha256": null,
+      "after_sha256": "5e25ee642dd66fbdfebd079775b81b207761a958709384b67b057a27632d5442"
+    },
+    {
+      "path": "tests/TestCase.php",
+      "change": "modified",
+      "reason": "Refuse ordinary database connections and non-isolated SQLite/MySQL test targets.",
+      "before_sha256": "83e294aa4614c8f0555f892fc4e3fb8121fc2d221acced9a1543a8090e0241d5",
+      "after_sha256": "3c0a64d846189c17d1d7ca000fed0d44eef6e79ddc49aeb24e387d5b0e794eb2"
+    },
+    {
+      "path": "tests/bootstrap.php",
+      "change": "added",
+      "reason": "Isolate test storage/mail/cache paths and database-backed queues/caches from the actual application.",
+      "before_sha256": null,
+      "after_sha256": "82dc33e0df790f6050367f8d456348c659ab2c3633c628136e92a664f6dccf16"
+    }
+  ]
+}

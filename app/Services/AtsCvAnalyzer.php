@@ -68,7 +68,7 @@ class AtsCvAnalyzer
             array_push($parts, 'Professional Summary', $summary);
         }
         if ($profile->skills) {
-            array_push($parts, 'Skills', implode(' ', $profile->skills));
+            array_push($parts, 'Skills', implode(' ', $profile->skillNames()));
         }
         if ($profile->experience) {
             array_push($parts, 'Work Experience', $this->flattenEntries($profile->experience));
@@ -77,14 +77,14 @@ class AtsCvAnalyzer
             array_push($parts, 'Education', $this->flattenEntries($profile->education));
         }
         if ($profile->languages) {
-            array_push($parts, 'Languages', implode(' ', $profile->languages));
+            array_push($parts, 'Languages', implode(' ', $profile->languageNames()));
         }
 
         return $this->analyzeText(
             implode("\n", array_filter($parts, fn (mixed $value): bool => is_scalar($value) && (string) $value !== '')),
             $user->email,
             $user->phone,
-            $profile->skills ?? [],
+            $profile->skillNames(),
         );
     }
 
