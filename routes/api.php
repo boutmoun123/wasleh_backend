@@ -21,6 +21,7 @@ use App\Http\Middleware\EnsureBrowserSessionIsCurrent;
 use App\Http\Middleware\EnsurePublishingQuota;
 use App\Http\Middleware\EnsureRole;
 use App\Http\Middleware\TrackSiteVisit;
+use App\Models\JobSeekerProfile;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => response()->json(['status' => 'success', 'message' => 'WASLA Backend API is working']));
@@ -68,11 +69,14 @@ Route::middleware(['auth:sanctum', EnsureBrowserSessionIsCurrent::class, EnsureA
         Route::put('/profile/basic-info', [ProfileEntryController::class, 'basicInfo']);
         Route::post('/profile/avatar', [ProfileEntryController::class, 'avatar'])->middleware('throttle:uploads')->middleware('feature:extended_profile');
         Route::delete('/profile/avatar', [ProfileEntryController::class, 'deleteAvatar'])->middleware('feature:extended_profile');
-        Route::get('/profile/{section}', [ProfileEntryController::class, 'index'])->whereIn('section', ProfileEntryController::SECTIONS);
-        Route::post('/profile/{section}', [ProfileEntryController::class, 'store'])->whereIn('section', ProfileEntryController::SECTIONS)
+        Route::get('/profile/{singleton}', [ProfileController::class, 'showSection'])->whereIn('singleton', ['basic-info', 'summary', 'preferences', 'privacy'])->name('seeker.profile.singleton');
+        Route::put('/profile/{section}', [ProfileController::class, 'updateSection'])->whereIn('section', ['summary', 'preferences', 'privacy'])->name('seeker.profile.singleton.update');
+        Route::get('/profile/{section}/{entry}', [ProfileEntryController::class, 'show'])->whereIn('section', array_keys(JobSeekerProfile::SECTIONS));
+        Route::get('/profile/{section}', [ProfileEntryController::class, 'index'])->whereIn('section', array_keys(JobSeekerProfile::SECTIONS));
+        Route::post('/profile/{section}', [ProfileEntryController::class, 'store'])->whereIn('section', array_keys(JobSeekerProfile::SECTIONS))
             ->middleware(['throttle:30,1', 'uploads.profile']);
-        Route::put('/profile/{section}/{entry}', [ProfileEntryController::class, 'update'])->whereIn('section', ProfileEntryController::SECTIONS)->middleware('uploads.profile');
-        Route::delete('/profile/{section}/{entry}', [ProfileEntryController::class, 'destroy'])->whereIn('section', ProfileEntryController::SECTIONS);
+        Route::put('/profile/{section}/{entry}', [ProfileEntryController::class, 'update'])->whereIn('section', array_keys(JobSeekerProfile::SECTIONS))->middleware('uploads.profile');
+        Route::delete('/profile/{section}/{entry}', [ProfileEntryController::class, 'destroy'])->whereIn('section', array_keys(JobSeekerProfile::SECTIONS));
         Route::get('/profile', [ProfileController::class, 'show']);
         Route::put('/profile/section/{section}', [ProfileController::class, 'updateSection']);
         Route::post('/profile/parse-cv', [ProfileController::class, 'parseCv'])->middleware('throttle:uploads')->middleware('feature:cv_parsing');

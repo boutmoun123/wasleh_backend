@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "68d98f6d-0f82-4f39-a254-b606432ff3ba",
     "name": "WASLA Backend API",
-    "description": "WASLA Phase 1 and Phase 2 API. Keep the cookie jar enabled. Run Initialize CSRF, then sign in with the appropriate role. Use Logout to switch roles. The pre-request script sends the approved Origin and forwards XSRF-TOKEN for write requests. See API_SECURITY.md.",
+    "description": "WASLA Phase 1 and Phase 2 API. Keep the cookie jar enabled. Run Initialize CSRF, then sign in with the appropriate role. Use Logout to switch roles. The pre-request script sends the approved Origin and forwards XSRF-TOKEN for write requests. See API_SECURITY.md. Select the local environment for testing. Production writes affect real accounts. Never run this collection unattended against production.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "event": [
@@ -39,7 +39,7 @@
   "variable": [
     {
       "key": "base_url",
-      "value": "http://localhost:8000/api"
+      "value": "https://jobkeys.tech/api"
     }
   ],
   "item": [
@@ -439,13 +439,6 @@
       "name": "Seeker",
       "item": [
         {
-          "name": "Get Profile",
-          "request": {
-            "method": "GET",
-            "url": "{{base_url}}/seeker/profile"
-          }
-        },
-        {
           "name": "ATS Profile Analysis",
           "request": {
             "method": "GET",
@@ -464,125 +457,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "Update Basic Info",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"first_name\": \"Postman\",\n  \"last_name\": \"Seeker\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"job_title_ar\": \"مطور برمجيات\",\n  \"job_title_en\": \"Software Developer\"\n}"
-            },
-            "url": "{{base_url}}/seeker/profile/section/basic-info"
-          }
-        },
-        {
-          "name": "Update Skills",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"skills\": [\"PHP\", \"Laravel\", \"MySQL\"]\n}"
-            },
-            "url": "{{base_url}}/seeker/profile/section/skills"
-          }
-        },
-        {
-          "name": "Update Experience",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"experience\": [{\"title\": \"Backend Developer\", \"company\": \"WASLA\", \"years\": 3}]\n}"
-            },
-            "url": "{{base_url}}/seeker/profile/section/experience"
-          }
-        },
-        {
-          "name": "Update Education",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"education\": [{\"degree\": \"Computer Science\", \"institution\": \"University\", \"year\": 2024}]\n}"
-            },
-            "url": "{{base_url}}/seeker/profile/section/education"
-          }
-        },
-        {
-          "name": "Update Languages",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"languages\": [\"Arabic\", \"English\"]\n}"
-            },
-            "url": "{{base_url}}/seeker/profile/section/languages"
-          }
-        },
-        {
-          "name": "Update Preferences",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"preferences\": {\"city\": \"Riyadh\", \"job_title\": \"Developer\", \"min_salary\": 5000, \"alerts\": true, \"job_type\": \"remote\"}\n}"
-            },
-            "url": "{{base_url}}/seeker/profile/section/preferences"
-          }
-        },
-        {
-          "name": "Update Privacy",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"is_public\": true,\n  \"show_contact\": true\n}"
-            },
-            "url": "{{base_url}}/seeker/profile/section/privacy"
-          }
         },
         {
           "name": "Parse CV",
@@ -959,657 +833,2891 @@
       "name": "Frontend Integration",
       "item": [
         {
-          "name": "Profile (PDF contract)",
+          "name": "Profile",
           "item": [
             {
-              "name": "Save Basic Info",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/basic-info",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"cvName\": \"Professional Resume\",\n  \"jobType\": \"fulltime\",\n  \"country\": \"Syria\",\n  \"city\": \"Damascus\",\n  \"titleAr\": \"مطور برمجيات\",\n  \"titleEn\": \"Software Developer\",\n  \"summaryAr\": \"ملخص الخبرة\",\n  \"summaryEn\": \"Professional summary\"\n}"
-                }
-              }
-            },
-            {
-              "name": "Add experience",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/experience",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"titleAr\": \"مطور برمجيات\",\n  \"titleEn\": \"Developer\",\n  \"companyAr\": \"شركة\",\n  \"companyEn\": \"Company\",\n  \"from\": \"2020-01-15\",\n  \"to\": null,\n  \"isCurrent\": true,\n  \"descAr\": \"تطوير الأنظمة\",\n  \"descEn\": \"Building services\"\n}"
-                }
-              }
-            },
-            {
-              "name": "List experience",
+              "name": "Get Profile",
               "request": {
                 "method": "GET",
-                "url": "{{base_url}}/seeker/profile/experience",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Update experience",
-              "request": {
-                "method": "PUT",
-                "url": "{{base_url}}/seeker/profile/experience/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
+                "url": "{{base_url}}/seeker/profile",
+                "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. No parameters or body. Includes completion and private owner fields. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+              },
+              "response": [
+                {
+                  "name": "Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile"
                   },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"titleAr\": \"مطور برمجيات\",\n  \"titleEn\": \"Developer\",\n  \"companyAr\": \"شركة\",\n  \"companyEn\": \"Company\",\n  \"from\": \"2020-01-15\",\n  \"to\": null,\n  \"isCurrent\": true,\n  \"descAr\": \"تطوير الأنظمة\",\n  \"descEn\": \"Building services\"\n}"
-                }
-              }
-            },
-            {
-              "name": "Delete experience",
-              "request": {
-                "method": "DELETE",
-                "url": "{{base_url}}/seeker/profile/experience/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Add education",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/education",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"degreeAr\": \"بكالوريوس\",\n  \"degreeEn\": \"Bachelor\",\n  \"instAr\": \"جامعة\",\n  \"instEn\": \"University\",\n  \"majorAr\": \"حاسوب\",\n  \"majorEn\": \"Computing\",\n  \"from\": 2017,\n  \"to\": 2021,\n  \"isCurrent\": false\n}"
-                }
-              }
-            },
-            {
-              "name": "List education",
-              "request": {
-                "method": "GET",
-                "url": "{{base_url}}/seeker/profile/education",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Update education",
-              "request": {
-                "method": "PUT",
-                "url": "{{base_url}}/seeker/profile/education/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"degreeAr\": \"بكالوريوس\",\n  \"degreeEn\": \"Bachelor\",\n  \"instAr\": \"جامعة\",\n  \"instEn\": \"University\",\n  \"majorAr\": \"حاسوب\",\n  \"majorEn\": \"Computing\",\n  \"from\": 2017,\n  \"to\": 2021,\n  \"isCurrent\": false\n}"
-                }
-              }
-            },
-            {
-              "name": "Delete education",
-              "request": {
-                "method": "DELETE",
-                "url": "{{base_url}}/seeker/profile/education/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Add skills",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/skills",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"Laravel\",\n  \"level\": \"خبير\"\n}"
-                }
-              }
-            },
-            {
-              "name": "List skills",
-              "request": {
-                "method": "GET",
-                "url": "{{base_url}}/seeker/profile/skills",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Update skills",
-              "request": {
-                "method": "PUT",
-                "url": "{{base_url}}/seeker/profile/skills/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"Laravel\",\n  \"level\": \"خبير\"\n}"
-                }
-              }
-            },
-            {
-              "name": "Delete skills",
-              "request": {
-                "method": "DELETE",
-                "url": "{{base_url}}/seeker/profile/skills/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Add languages",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/languages",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"العربية\",\n  \"level\": \"لغة أم / طليق\"\n}"
-                }
-              }
-            },
-            {
-              "name": "List languages",
-              "request": {
-                "method": "GET",
-                "url": "{{base_url}}/seeker/profile/languages",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Update languages",
-              "request": {
-                "method": "PUT",
-                "url": "{{base_url}}/seeker/profile/languages/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"العربية\",\n  \"level\": \"لغة أم / طليق\"\n}"
-                }
-              }
-            },
-            {
-              "name": "Delete languages",
-              "request": {
-                "method": "DELETE",
-                "url": "{{base_url}}/seeker/profile/languages/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Add references",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/references",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"Reference\",\n  \"position\": \"Manager\",\n  \"company\": \"Company\",\n  \"phone\": \"+963900000000\",\n  \"email\": \"reference@example.com\"\n}"
-                }
-              }
-            },
-            {
-              "name": "List references",
-              "request": {
-                "method": "GET",
-                "url": "{{base_url}}/seeker/profile/references",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Update references",
-              "request": {
-                "method": "PUT",
-                "url": "{{base_url}}/seeker/profile/references/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"Reference\",\n  \"position\": \"Manager\",\n  \"company\": \"Company\",\n  \"phone\": \"+963900000000\",\n  \"email\": \"reference@example.com\"\n}"
-                }
-              }
-            },
-            {
-              "name": "Delete references",
-              "request": {
-                "method": "DELETE",
-                "url": "{{base_url}}/seeker/profile/references/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Add portfolio",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/portfolio",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
                     {
-                      "key": "title",
-                      "type": "text",
-                      "value": "My project"
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 42,\n    \"basic_info\": {\n      \"cvName\": \"Professional Resume\",\n      \"jobType\": \"fulltime\",\n      \"country\": \"Syria\",\n      \"city\": \"Damascus\",\n      \"titleAr\": \"مطور برمجيات\",\n      \"titleEn\": \"Software Developer\",\n      \"summaryAr\": \"ملخص الخبرة\",\n      \"summaryEn\": \"Professional summary\",\n      \"job_title_ar\": \"مطور برمجيات\",\n      \"job_title_en\": \"Software Developer\",\n      \"cv_name\": \"Professional Resume\",\n      \"summary_ar\": \"ملخص الخبرة\",\n      \"summary_en\": \"Professional summary\"\n    },\n    \"preferences\": {\n      \"job_type\": null,\n      \"employment_type\": \"full_time\"\n    },\n    \"is_public\": false,\n    \"show_contact\": false,\n    \"cv_uploaded\": false,\n    \"avatar_uploaded\": false,\n    \"avatar_url\": null,\n    \"skill_details\": [],\n    \"language_details\": [],\n    \"experience\": [],\n    \"education\": [],\n    \"skills\": [],\n    \"languages\": [],\n    \"portfolio\": [],\n    \"certificates\": [],\n    \"references\": [],\n    \"completion_percentage\": 30,\n    \"strength_score\": 30,\n    \"checks\": {\n      \"professional_title\": true,\n      \"summary\": true,\n      \"location\": true,\n      \"skills\": false,\n      \"experience\": false,\n      \"education\": false,\n      \"languages\": false,\n      \"avatar\": false,\n      \"portfolio\": false,\n      \"certificates\": false\n    },\n    \"missing_sections\": [\n      \"skills\",\n      \"experience\",\n      \"education\",\n      \"languages\",\n      \"avatar\",\n      \"portfolio\",\n      \"certificates\"\n    ],\n    \"recommendations\": [\n      \"أضف صورة شخصية احترافية.\",\n      \"أضف مشروعين على الأقل إلى معرض الأعمال.\",\n      \"أضف مهاراتك ومستويات إتقانها.\",\n      \"أضف خبراتك العملية.\",\n      \"أضف مؤهلاتك التعليمية.\",\n      \"أضف اللغات ومستوياتها.\",\n      \"أضف شهاداتك ودوراتك.\"\n    ]\n  }\n}",
+                  "_postman_previewlanguage": "json"
+                }
+              ]
+            },
+            {
+              "name": "Basic-Info",
+              "item": [
+                {
+                  "name": "Read basic-info",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/basic-info",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. No body or parameters. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/basic-info"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"cvName\": \"Professional Resume\",\n    \"jobType\": \"fulltime\",\n    \"country\": \"Syria\",\n    \"city\": \"Damascus\",\n    \"titleAr\": \"مطور برمجيات\",\n    \"titleEn\": \"Software Developer\",\n    \"summaryAr\": \"ملخص الخبرة\",\n    \"summaryEn\": \"Professional summary\",\n    \"job_title_ar\": \"مطور برمجيات\",\n    \"job_title_en\": \"Software Developer\",\n    \"cv_name\": \"Professional Resume\",\n    \"summary_ar\": \"ملخص الخبرة\",\n    \"summary_en\": \"Professional summary\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Save basic-info (POST)",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/basic-info",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require cvName, titleAr and jobType (fulltime, parttime or remote). Optional titleEn, country and city (100 each for country and city), summaryAr and summaryEn (3000 each). Applies jobType to job_type and employment_type in preferences. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"cvName\": \"Professional Resume\",\n  \"jobType\": \"fulltime\",\n  \"country\": \"Syria\",\n  \"city\": \"Damascus\",\n  \"titleAr\": \"مطور برمجيات\",\n  \"titleEn\": \"Software Developer\",\n  \"summaryAr\": \"ملخص الخبرة\",\n  \"summaryEn\": \"Professional summary\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
                     {
-                      "key": "description",
-                      "type": "text",
-                      "value": "Project description"
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/basic-info",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"cvName\": \"Professional Resume\",\n  \"jobType\": \"fulltime\",\n  \"country\": \"Syria\",\n  \"city\": \"Damascus\",\n  \"titleAr\": \"مطور برمجيات\",\n  \"titleEn\": \"Software Developer\",\n  \"summaryAr\": \"ملخص الخبرة\",\n  \"summaryEn\": \"Professional summary\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"cvName\": \"Professional Resume\",\n    \"jobType\": \"fulltime\",\n    \"country\": \"Syria\",\n    \"city\": \"Damascus\",\n    \"titleAr\": \"مطور برمجيات\",\n    \"titleEn\": \"Software Developer\",\n    \"summaryAr\": \"ملخص الخبرة\",\n    \"summaryEn\": \"Professional summary\",\n    \"job_title_ar\": \"مطور برمجيات\",\n    \"job_title_en\": \"Software Developer\",\n    \"cv_name\": \"Professional Resume\",\n    \"summary_ar\": \"ملخص الخبرة\",\n    \"summary_en\": \"Professional summary\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Save basic-info (PUT)",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/basic-info",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require cvName, titleAr and jobType (fulltime, parttime or remote). Optional titleEn, country and city (100 each for country and city), summaryAr and summaryEn (3000 each). Applies jobType to job_type and employment_type in preferences. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"cvName\": \"Professional Resume\",\n  \"jobType\": \"fulltime\",\n  \"country\": \"Syria\",\n  \"city\": \"Damascus\",\n  \"titleAr\": \"مطور برمجيات\",\n  \"titleEn\": \"Software Developer\",\n  \"summaryAr\": \"ملخص الخبرة\",\n  \"summaryEn\": \"Professional summary\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
                     {
-                      "key": "url",
-                      "type": "text",
-                      "value": "https://example.com"
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/basic-info",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"cvName\": \"Professional Resume\",\n  \"jobType\": \"fulltime\",\n  \"country\": \"Syria\",\n  \"city\": \"Damascus\",\n  \"titleAr\": \"مطور برمجيات\",\n  \"titleEn\": \"Software Developer\",\n  \"summaryAr\": \"ملخص الخبرة\",\n  \"summaryEn\": \"Professional summary\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"cvName\": \"Professional Resume\",\n    \"jobType\": \"fulltime\",\n    \"country\": \"Syria\",\n    \"city\": \"Damascus\",\n    \"titleAr\": \"مطور برمجيات\",\n    \"titleEn\": \"Software Developer\",\n    \"summaryAr\": \"ملخص الخبرة\",\n    \"summaryEn\": \"Professional summary\",\n    \"job_title_ar\": \"مطور برمجيات\",\n    \"job_title_en\": \"Software Developer\",\n    \"cv_name\": \"Professional Resume\",\n    \"summary_ar\": \"ملخص الخبرة\",\n    \"summary_en\": \"Professional summary\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Legacy save basic-info",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/section/basic-info",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require first_name (100) and job_title_ar. Optional last_name, country, city (100 each), gender (male, female, other, prefer_not_to_say), job_title_en, summary_ar and summary_en (3000 each). Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"first_name\": \"Postman\",\n  \"last_name\": \"Seeker\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"job_title_ar\": \"مطور برمجيات\",\n  \"job_title_en\": \"Software Developer\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
                     {
-                      "key": "media[]",
-                      "type": "file",
-                      "src": []
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/section/basic-info",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"first_name\": \"Postman\",\n  \"last_name\": \"Seeker\",\n  \"country\": \"Saudi Arabia\",\n  \"city\": \"Riyadh\",\n  \"job_title_ar\": \"مطور برمجيات\",\n  \"job_title_en\": \"Software Developer\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
                     }
                   ]
                 }
-              }
+              ]
             },
             {
-              "name": "List portfolio",
-              "request": {
-                "method": "GET",
-                "url": "{{base_url}}/seeker/profile/portfolio",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Update portfolio (multipart method override)",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/portfolio/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
+              "name": "Summary",
+              "item": [
+                {
+                  "name": "Read summary",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/summary",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. No body or parameters. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
                     {
-                      "key": "_method",
-                      "type": "text",
-                      "value": "PUT"
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/summary"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"summaryAr\": \"مهندس\",\n    \"summaryEn\": \"Engineer\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Save summary (PUT)",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/summary",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Supply summaryAr or summaryEn or both (3000 each). Send null to clear a translation. Omitted translations remain unchanged. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"summaryAr\": \"مهندس\",\n  \"summaryEn\": \"Engineer\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
                     {
-                      "key": "title",
-                      "type": "text",
-                      "value": "My project"
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/summary",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"summaryAr\": \"مهندس\",\n  \"summaryEn\": \"Engineer\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Legacy save summary",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/section/summary",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Supply summaryAr or summaryEn or both (3000 each). Send null to clear a translation. Omitted translations remain unchanged. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"summaryAr\": \"مهندس\",\n  \"summaryEn\": \"Engineer\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
                     {
-                      "key": "description",
-                      "type": "text",
-                      "value": "Project description"
-                    },
-                    {
-                      "key": "url",
-                      "type": "text",
-                      "value": "https://example.com"
-                    },
-                    {
-                      "key": "media[]",
-                      "type": "file",
-                      "src": []
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/section/summary",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"summaryAr\": \"مهندس\",\n  \"summaryEn\": \"Engineer\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
                     }
                   ]
                 }
-              }
+              ]
             },
             {
-              "name": "Delete portfolio",
-              "request": {
-                "method": "DELETE",
-                "url": "{{base_url}}/seeker/profile/portfolio/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Add certificates",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/certificates",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
+              "name": "Preferences",
+              "item": [
+                {
+                  "name": "Read preferences",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/preferences",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. No body or parameters. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
                     {
-                      "key": "title",
-                      "type": "text",
-                      "value": "Training"
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/preferences"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"preferences\": {\n      \"city\": \"Riyadh\",\n      \"job_title\": \"Developer\",\n      \"min_salary\": 5000,\n      \"alerts\": true,\n      \"job_type\": \"remote\"\n    }\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Save preferences (PUT)",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/preferences",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require a nonempty preferences object. Allow only city (100), job_title (255), min_salary (nonnegative integer), alerts (boolean), job_type (onsite, remote or hybrid), employment_type (full_time, part_time, contract or internship). Replaces the preference object. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"preferences\": {\n    \"city\": \"Riyadh\",\n    \"job_title\": \"Developer\",\n    \"min_salary\": 5000,\n    \"alerts\": true,\n    \"job_type\": \"remote\"\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
                     {
-                      "key": "issuer",
-                      "type": "text",
-                      "value": "University"
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/preferences",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"preferences\": {\n    \"city\": \"Riyadh\",\n    \"job_title\": \"Developer\",\n    \"min_salary\": 5000,\n    \"alerts\": true,\n    \"job_type\": \"remote\"\n  }\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Legacy save preferences",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/section/preferences",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require a nonempty preferences object. Allow only city (100), job_title (255), min_salary (nonnegative integer), alerts (boolean), job_type (onsite, remote or hybrid), employment_type (full_time, part_time, contract or internship). Replaces the preference object. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"preferences\": {\n    \"city\": \"Riyadh\",\n    \"job_title\": \"Developer\",\n    \"min_salary\": 5000,\n    \"alerts\": true,\n    \"job_type\": \"remote\"\n  }\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
                     {
-                      "key": "date",
-                      "type": "text",
-                      "value": "2020-01-01"
-                    },
-                    {
-                      "key": "certificateFile",
-                      "type": "file",
-                      "src": []
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/section/preferences",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"preferences\": {\n    \"city\": \"Riyadh\",\n    \"job_title\": \"Developer\",\n    \"min_salary\": 5000,\n    \"alerts\": true,\n    \"job_type\": \"remote\"\n  }\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
                     }
                   ]
                 }
-              }
+              ]
             },
             {
-              "name": "List certificates",
-              "request": {
-                "method": "GET",
-                "url": "{{base_url}}/seeker/profile/certificates",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Update certificates (multipart method override)",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/certificates/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
+              "name": "Privacy",
+              "item": [
+                {
+                  "name": "Read privacy",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/privacy",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. No body or parameters. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
                     {
-                      "key": "_method",
-                      "type": "text",
-                      "value": "PUT"
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/privacy"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"is_public\": false,\n    \"show_contact\": false\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Save privacy (PUT)",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/privacy",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require both booleans is_public and show_contact. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"is_public\": false,\n  \"show_contact\": false\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
                     {
-                      "key": "title",
-                      "type": "text",
-                      "value": "Training"
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/privacy",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"is_public\": false,\n  \"show_contact\": false\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Legacy save privacy",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/section/privacy",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require both booleans is_public and show_contact. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"is_public\": false,\n  \"show_contact\": false\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
                     {
-                      "key": "issuer",
-                      "type": "text",
-                      "value": "University"
-                    },
-                    {
-                      "key": "date",
-                      "type": "text",
-                      "value": "2020-01-01"
-                    },
-                    {
-                      "key": "certificateFile",
-                      "type": "file",
-                      "src": []
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/section/privacy",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"is_public\": false,\n  \"show_contact\": false\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
                     }
                   ]
                 }
-              }
+              ]
             },
             {
-              "name": "Delete certificates",
-              "request": {
-                "method": "DELETE",
-                "url": "{{base_url}}/seeker/profile/certificates/{{profile_entry_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Upload Avatar",
-              "request": {
-                "method": "POST",
-                "url": "{{base_url}}/seeker/profile/avatar",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
+              "name": "Experience",
+              "item": [
+                {
+                  "name": "List experience",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/experience",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. No parameters or body. Ordered array. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
                     {
-                      "key": "avatar",
-                      "type": "file",
-                      "src": []
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/experience"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": \"11111111-2222-4333-8444-555555555555\",\n      \"files\": [],\n      \"titleAr\": \"مطور برمجيات\",\n      \"titleEn\": \"Developer\",\n      \"companyAr\": \"شركة\",\n      \"companyEn\": \"Company\",\n      \"from\": \"2020-01-15\",\n      \"to\": \"2021-01-15\",\n      \"isCurrent\": false,\n      \"descAr\": \"تطوير الأنظمة\",\n      \"descEn\": \"Building services\",\n      \"title\": \"مطور برمجيات\",\n      \"company\": \"شركة\",\n      \"description\": \"تطوير الأنظمة\",\n      \"start_date\": \"2020-01-15\",\n      \"end_date\": \"2021-01-15\",\n      \"years\": 1,\n      \"achievements\": null\n    }\n  ]\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Add experience",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/experience",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Maximum 100 entries. Require titleAr, titleEn, from (YYYY-MM-DD through today) and boolean isCurrent. Require to (YYYY-MM-DD, on or after from) unless current. Optional companyAr, companyEn, descAr and descEn (descriptions up to 2000 each). Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 201 Created. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"titleAr\": \"مطور برمجيات\",\n  \"titleEn\": \"Developer\",\n  \"companyAr\": \"شركة\",\n  \"companyEn\": \"Company\",\n  \"from\": \"2020-01-15\",\n  \"to\": \"2021-01-15\",\n  \"isCurrent\": false,\n  \"descAr\": \"تطوير الأنظمة\",\n  \"descEn\": \"Building services\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/experience",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"titleAr\": \"مطور برمجيات\",\n  \"titleEn\": \"Developer\",\n  \"companyAr\": \"شركة\",\n  \"companyEn\": \"Company\",\n  \"from\": \"2020-01-15\",\n  \"to\": \"2021-01-15\",\n  \"isCurrent\": false,\n  \"descAr\": \"تطوير الأنظمة\",\n  \"descEn\": \"Building services\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"titleAr\": \"مطور برمجيات\",\n    \"titleEn\": \"Developer\",\n    \"companyAr\": \"شركة\",\n    \"companyEn\": \"Company\",\n    \"from\": \"2020-01-15\",\n    \"to\": \"2021-01-15\",\n    \"isCurrent\": false,\n    \"descAr\": \"تطوير الأنظمة\",\n    \"descEn\": \"Building services\",\n    \"title\": \"مطور برمجيات\",\n    \"company\": \"شركة\",\n    \"description\": \"تطوير الأنظمة\",\n    \"start_date\": \"2020-01-15\",\n    \"end_date\": \"2021-01-15\",\n    \"years\": 1,\n    \"achievements\": null\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "if (pm.response.code === 201) pm.environment.set('experience_entry_id', pm.response.json().data.id);"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "Read one experience",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/experience/{{experience_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. No body. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/experience/{{experience_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"titleAr\": \"مطور برمجيات\",\n    \"titleEn\": \"Developer\",\n    \"companyAr\": \"شركة\",\n    \"companyEn\": \"Company\",\n    \"from\": \"2020-01-15\",\n    \"to\": \"2021-01-15\",\n    \"isCurrent\": false,\n    \"descAr\": \"تطوير الأنظمة\",\n    \"descEn\": \"Building services\",\n    \"title\": \"مطور برمجيات\",\n    \"company\": \"شركة\",\n    \"description\": \"تطوير الأنظمة\",\n    \"start_date\": \"2020-01-15\",\n    \"end_date\": \"2021-01-15\",\n    \"years\": 1,\n    \"achievements\": null\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Update experience",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/experience/{{experience_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. Require titleAr, titleEn, from (YYYY-MM-DD through today) and boolean isCurrent. Require to (YYYY-MM-DD, on or after from) unless current. Optional companyAr, companyEn, descAr and descEn (descriptions up to 2000 each). Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"titleAr\": \"Updated\",\n  \"titleEn\": \"Developer\",\n  \"companyAr\": \"شركة\",\n  \"companyEn\": \"Company\",\n  \"from\": \"2020-01-15\",\n  \"to\": \"2021-01-15\",\n  \"isCurrent\": false,\n  \"descAr\": \"تطوير الأنظمة\",\n  \"descEn\": \"Building services\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/experience/{{experience_entry_id}}",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"titleAr\": \"Updated\",\n  \"titleEn\": \"Developer\",\n  \"companyAr\": \"شركة\",\n  \"companyEn\": \"Company\",\n  \"from\": \"2020-01-15\",\n  \"to\": \"2021-01-15\",\n  \"isCurrent\": false,\n  \"descAr\": \"تطوير الأنظمة\",\n  \"descEn\": \"Building services\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"titleAr\": \"Updated\",\n    \"titleEn\": \"Developer\",\n    \"companyAr\": \"شركة\",\n    \"companyEn\": \"Company\",\n    \"from\": \"2020-01-15\",\n    \"to\": \"2021-01-15\",\n    \"isCurrent\": false,\n    \"descAr\": \"تطوير الأنظمة\",\n    \"descEn\": \"Building services\",\n    \"title\": \"Updated\",\n    \"company\": \"شركة\",\n    \"description\": \"تطوير الأنظمة\",\n    \"start_date\": \"2020-01-15\",\n    \"end_date\": \"2021-01-15\",\n    \"years\": 1,\n    \"achievements\": null\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete experience",
+                  "request": {
+                    "method": "DELETE",
+                    "url": "{{base_url}}/seeker/profile/experience/{{experience_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. No body. Removes this item and retires its managed files. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/seeker/profile/experience/{{experience_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Legacy save experience",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/section/experience",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require experience, a list of 1–40 objects. Require title and years (number 0–70). Optional company, start_date and end_date (YYYY-MM in order), description (2000), achievements (up to 10 strings of 300). Replaces the entire list, including removal of omitted entries. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"experience\": [\n    {\n      \"title\": \"Backend Developer\",\n      \"company\": \"WASLA\",\n      \"years\": 3\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/section/experience",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"experience\": [\n    {\n      \"title\": \"Backend Developer\",\n      \"company\": \"WASLA\",\n      \"years\": 3\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
                     }
                   ]
                 }
-              }
+              ]
             },
             {
-              "name": "Delete Avatar",
-              "request": {
-                "method": "DELETE",
-                "url": "{{base_url}}/seeker/profile/avatar",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
+              "name": "Education",
+              "item": [
+                {
+                  "name": "List education",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/education",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. No parameters or body. Ordered array. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/education"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": \"11111111-2222-4333-8444-555555555555\",\n      \"files\": [],\n      \"degreeAr\": \"بكالوريوس\",\n      \"degreeEn\": \"Bachelor\",\n      \"instAr\": \"جامعة\",\n      \"instEn\": \"University\",\n      \"majorAr\": \"حاسوب\",\n      \"majorEn\": \"Computing\",\n      \"from\": 2017,\n      \"to\": 2021,\n      \"isCurrent\": false,\n      \"degree\": \"بكالوريوس\",\n      \"institution\": \"جامعة\",\n      \"field\": \"حاسوب\",\n      \"year\": 2021\n    }\n  ]\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Add education",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/education",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Maximum 100 entries. Require degreeAr, degreeEn, instAr, instEn, from and boolean isCurrent. Require to unless current. Years are integers 1950–2100 and to ≥ from. Optional majorAr and majorEn. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 201 Created. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"degreeAr\": \"بكالوريوس\",\n  \"degreeEn\": \"Bachelor\",\n  \"instAr\": \"جامعة\",\n  \"instEn\": \"University\",\n  \"majorAr\": \"حاسوب\",\n  \"majorEn\": \"Computing\",\n  \"from\": 2017,\n  \"to\": 2021,\n  \"isCurrent\": false\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/education",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"degreeAr\": \"بكالوريوس\",\n  \"degreeEn\": \"Bachelor\",\n  \"instAr\": \"جامعة\",\n  \"instEn\": \"University\",\n  \"majorAr\": \"حاسوب\",\n  \"majorEn\": \"Computing\",\n  \"from\": 2017,\n  \"to\": 2021,\n  \"isCurrent\": false\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"degreeAr\": \"بكالوريوس\",\n    \"degreeEn\": \"Bachelor\",\n    \"instAr\": \"جامعة\",\n    \"instEn\": \"University\",\n    \"majorAr\": \"حاسوب\",\n    \"majorEn\": \"Computing\",\n    \"from\": 2017,\n    \"to\": 2021,\n    \"isCurrent\": false,\n    \"degree\": \"بكالوريوس\",\n    \"institution\": \"جامعة\",\n    \"field\": \"حاسوب\",\n    \"year\": 2021\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "if (pm.response.code === 201) pm.environment.set('education_entry_id', pm.response.json().data.id);"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "Read one education",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/education/{{education_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. No body. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/education/{{education_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"degreeAr\": \"بكالوريوس\",\n    \"degreeEn\": \"Bachelor\",\n    \"instAr\": \"جامعة\",\n    \"instEn\": \"University\",\n    \"majorAr\": \"حاسوب\",\n    \"majorEn\": \"Computing\",\n    \"from\": 2017,\n    \"to\": 2021,\n    \"isCurrent\": false,\n    \"degree\": \"بكالوريوس\",\n    \"institution\": \"جامعة\",\n    \"field\": \"حاسوب\",\n    \"year\": 2021\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Update education",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/education/{{education_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. Require degreeAr, degreeEn, instAr, instEn, from and boolean isCurrent. Require to unless current. Years are integers 1950–2100 and to ≥ from. Optional majorAr and majorEn. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"degreeAr\": \"Updated\",\n  \"degreeEn\": \"Bachelor\",\n  \"instAr\": \"جامعة\",\n  \"instEn\": \"University\",\n  \"majorAr\": \"حاسوب\",\n  \"majorEn\": \"Computing\",\n  \"from\": 2017,\n  \"to\": 2021,\n  \"isCurrent\": false\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/education/{{education_entry_id}}",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"degreeAr\": \"Updated\",\n  \"degreeEn\": \"Bachelor\",\n  \"instAr\": \"جامعة\",\n  \"instEn\": \"University\",\n  \"majorAr\": \"حاسوب\",\n  \"majorEn\": \"Computing\",\n  \"from\": 2017,\n  \"to\": 2021,\n  \"isCurrent\": false\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"degreeAr\": \"Updated\",\n    \"degreeEn\": \"Bachelor\",\n    \"instAr\": \"جامعة\",\n    \"instEn\": \"University\",\n    \"majorAr\": \"حاسوب\",\n    \"majorEn\": \"Computing\",\n    \"from\": 2017,\n    \"to\": 2021,\n    \"isCurrent\": false,\n    \"degree\": \"Updated\",\n    \"institution\": \"جامعة\",\n    \"field\": \"حاسوب\",\n    \"year\": 2021\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete education",
+                  "request": {
+                    "method": "DELETE",
+                    "url": "{{base_url}}/seeker/profile/education/{{education_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. No body. Removes this item and retires its managed files. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/seeker/profile/education/{{education_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Legacy save education",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/section/education",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require education, a list of 1–30 objects. Require degree. Optional institution, field and year (integer 1950–2100). Replaces the entire list, including removal of omitted entries. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"education\": [\n    {\n      \"degree\": \"Computer Science\",\n      \"institution\": \"University\",\n      \"year\": 2024\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/section/education",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"education\": [\n    {\n      \"degree\": \"Computer Science\",\n      \"institution\": \"University\",\n      \"year\": 2024\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "name": "Arabic Resume PDF",
-              "request": {
-                "method": "GET",
-                "url": "{{base_url}}/seeker/profile/generate-cv?language=ar",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
+              "name": "Skills",
+              "item": [
+                {
+                  "name": "List skills",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/skills",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. No parameters or body. Ordered array. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/skills"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": \"11111111-2222-4333-8444-555555555555\",\n      \"files\": [],\n      \"name\": \"Laravel\",\n      \"level\": \"خبير\"\n    }\n  ]\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Add skills",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/skills",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Maximum 100 entries. Require name (100) and level (مبتدئ, متوسط, متقدم or خبير). Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 201 Created. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Laravel\",\n  \"level\": \"خبير\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/skills",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"name\": \"Laravel\",\n  \"level\": \"خبير\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"name\": \"Laravel\",\n    \"level\": \"خبير\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "if (pm.response.code === 201) pm.environment.set('skills_entry_id', pm.response.json().data.id);"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "Read one skills",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/skills/{{skills_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. No body. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/skills/{{skills_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"name\": \"Laravel\",\n    \"level\": \"خبير\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Update skills",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/skills/{{skills_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. Require name (100) and level (مبتدئ, متوسط, متقدم or خبير). Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Updated\",\n  \"level\": \"خبير\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/skills/{{skills_entry_id}}",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"name\": \"Updated\",\n  \"level\": \"خبير\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"name\": \"Updated\",\n    \"level\": \"خبير\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete skills",
+                  "request": {
+                    "method": "DELETE",
+                    "url": "{{base_url}}/seeker/profile/skills/{{skills_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. No body. Removes this item and retires its managed files. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/seeker/profile/skills/{{skills_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Legacy save skills",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/section/skills",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require skills, a list of 1–100 strings of up to 100 characters. Replaces the entire list, including removal of omitted entries. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"skills\": [\n    \"PHP\",\n    \"Laravel\",\n    \"MySQL\"\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/section/skills",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"skills\": [\n    \"PHP\",\n    \"Laravel\",\n    \"MySQL\"\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "name": "Download Profile File",
-              "request": {
-                "method": "GET",
-                "url": "{{base_url}}/profiles/{{profile_id}}/portfolio/{{profile_entry_id}}/files/{{profile_file_id}}",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ]
-              }
+              "name": "Languages",
+              "item": [
+                {
+                  "name": "List languages",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/languages",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. No parameters or body. Ordered array. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/languages"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": \"11111111-2222-4333-8444-555555555555\",\n      \"files\": [],\n      \"name\": \"العربية\",\n      \"level\": \"لغة أم / طليق\"\n    }\n  ]\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Add languages",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/languages",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Maximum 100 entries. Require name (100) and level (مبتدئ, متوسط, متقدم or لغة أم / طليق). Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 201 Created. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"العربية\",\n  \"level\": \"لغة أم / طليق\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/languages",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"name\": \"العربية\",\n  \"level\": \"لغة أم / طليق\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"name\": \"العربية\",\n    \"level\": \"لغة أم / طليق\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "if (pm.response.code === 201) pm.environment.set('languages_entry_id', pm.response.json().data.id);"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "Read one languages",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/languages/{{languages_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. No body. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/languages/{{languages_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"name\": \"العربية\",\n    \"level\": \"لغة أم / طليق\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Update languages",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/languages/{{languages_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. Require name (100) and level (مبتدئ, متوسط, متقدم or لغة أم / طليق). Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Updated\",\n  \"level\": \"لغة أم / طليق\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/languages/{{languages_entry_id}}",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"name\": \"Updated\",\n  \"level\": \"لغة أم / طليق\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"name\": \"Updated\",\n    \"level\": \"لغة أم / طليق\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete languages",
+                  "request": {
+                    "method": "DELETE",
+                    "url": "{{base_url}}/seeker/profile/languages/{{languages_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Use the exact id returned for this section and account. No body. Removes this item and retires its managed files. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/seeker/profile/languages/{{languages_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Legacy save languages",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/section/languages",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Require languages, a list of 1–30 strings of up to 100 characters. Replaces the entire list, including removal of omitted entries. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"languages\": [\n    \"Arabic\",\n    \"English\"\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/section/languages",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"languages\": [\n    \"Arabic\",\n    \"English\"\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"message\": \"تم حفظ القسم بنجاح.\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "name": "View Avatar",
-              "request": {
-                "method": "GET",
-                "url": "{{base_url}}/profiles/{{profile_id}}/avatar",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
+              "name": "Portfolio",
+              "item": [
+                {
+                  "name": "List portfolio",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/portfolio",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. No parameters or body. Ordered array. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/portfolio"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": \"11111111-2222-4333-8444-555555555555\",\n      \"files\": [],\n      \"title\": \"My project\",\n      \"description\": \"Project description\",\n      \"url\": \"https://example.com\"\n    }\n  ]\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Add portfolio",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/portfolio",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Maximum 100 entries. Require title. Optional description (3000), url (HTTP or HTTPS, 2048) and media[] (JPEG, PNG, WebP, MP4, WebM or MOV, 20 MiB each, 10 total). Optional removeFiles[] accepts up to 10 distinct UUIDs belonging to this item. On PHP 8.3 send multipart updates with POST and _method=PUT. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 201 Created. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"My project\",\n  \"description\": \"Project description\",\n  \"url\": \"https://example.com\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/portfolio",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"title\": \"My project\",\n  \"description\": \"Project description\",\n  \"url\": \"https://example.com\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"My project\",\n    \"description\": \"Project description\",\n    \"url\": \"https://example.com\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "if (pm.response.code === 201) pm.environment.set('portfolio_entry_id', pm.response.json().data.id);"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "Read one portfolio",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/portfolio/{{portfolio_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. No body. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/portfolio/{{portfolio_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"My project\",\n    \"description\": \"Project description\",\n    \"url\": \"https://example.com\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Update portfolio",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/portfolio/{{portfolio_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. Require title. Optional description (3000), url (HTTP or HTTPS, 2048) and media[] (JPEG, PNG, WebP, MP4, WebM or MOV, 20 MiB each, 10 total). Optional removeFiles[] accepts up to 10 distinct UUIDs belonging to this item. On PHP 8.3 send multipart updates with POST and _method=PUT. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"Updated\",\n  \"description\": \"Project description\",\n  \"url\": \"https://example.com\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/portfolio/{{portfolio_entry_id}}",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"title\": \"Updated\",\n  \"description\": \"Project description\",\n  \"url\": \"https://example.com\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"Updated\",\n    \"description\": \"Project description\",\n    \"url\": \"https://example.com\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete portfolio",
+                  "request": {
+                    "method": "DELETE",
+                    "url": "{{base_url}}/seeker/profile/portfolio/{{portfolio_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. No body. Removes this item and retires its managed files. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/seeker/profile/portfolio/{{portfolio_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Create with optional upload",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/portfolio",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Require title. Optional description (3000), url (HTTP or HTTPS, 2048) and media[] (JPEG, PNG, WebP, MP4, WebM or MOV, 20 MiB each, 10 total). Optional removeFiles[] accepts up to 10 distinct UUIDs belonging to this item. On PHP 8.3 send multipart updates with POST and _method=PUT. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. Enable a file field and choose a local file to attach it. Example response omits uploads. 201 Created. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "title",
+                          "type": "text",
+                          "value": "My project"
+                        },
+                        {
+                          "key": "description",
+                          "type": "text",
+                          "value": "Project description"
+                        },
+                        {
+                          "key": "url",
+                          "type": "text",
+                          "value": "https://example.com"
+                        },
+                        {
+                          "key": "media[]",
+                          "type": "file",
+                          "src": [],
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/portfolio",
+                        "body": {
+                          "mode": "formdata",
+                          "formdata": [
+                            {
+                              "key": "title",
+                              "type": "text",
+                              "value": "My project"
+                            },
+                            {
+                              "key": "description",
+                              "type": "text",
+                              "value": "Project description"
+                            },
+                            {
+                              "key": "url",
+                              "type": "text",
+                              "value": "https://example.com"
+                            },
+                            {
+                              "key": "media[]",
+                              "type": "file",
+                              "src": [],
+                              "disabled": true
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"My project\",\n    \"description\": \"Project description\",\n    \"url\": \"https://example.com\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Replace with optional upload",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/portfolio/{{portfolio_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. Require title. Optional description (3000), url (HTTP or HTTPS, 2048) and media[] (JPEG, PNG, WebP, MP4, WebM or MOV, 20 MiB each, 10 total). Optional removeFiles[] accepts up to 10 distinct UUIDs belonging to this item. On PHP 8.3 send multipart updates with POST and _method=PUT. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. Enable a file field and choose a local file to attach it. Example response omits uploads. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "_method",
+                          "type": "text",
+                          "value": "PUT"
+                        },
+                        {
+                          "key": "title",
+                          "type": "text",
+                          "value": "My project"
+                        },
+                        {
+                          "key": "description",
+                          "type": "text",
+                          "value": "Project description"
+                        },
+                        {
+                          "key": "url",
+                          "type": "text",
+                          "value": "https://example.com"
+                        },
+                        {
+                          "key": "media[]",
+                          "type": "file",
+                          "src": [],
+                          "disabled": true
+                        },
+                        {
+                          "key": "removeFiles[]",
+                          "type": "text",
+                          "value": "{{profile_file_id}}",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/portfolio/{{portfolio_entry_id}}",
+                        "body": {
+                          "mode": "formdata",
+                          "formdata": [
+                            {
+                              "key": "_method",
+                              "type": "text",
+                              "value": "PUT"
+                            },
+                            {
+                              "key": "title",
+                              "type": "text",
+                              "value": "My project"
+                            },
+                            {
+                              "key": "description",
+                              "type": "text",
+                              "value": "Project description"
+                            },
+                            {
+                              "key": "url",
+                              "type": "text",
+                              "value": "https://example.com"
+                            },
+                            {
+                              "key": "media[]",
+                              "type": "file",
+                              "src": [],
+                              "disabled": true
+                            },
+                            {
+                              "key": "removeFiles[]",
+                              "type": "text",
+                              "value": "{{profile_file_id}}",
+                              "disabled": true
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"My project\",\n    \"description\": \"Project description\",\n    \"url\": \"https://example.com\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Download portfolio file",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/profiles/{{profile_id}}/portfolio/{{portfolio_entry_id}}/files/{{profile_file_id}}",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "description": "Session of the owner or an eligible verified employer viewing a public seeker with candidate discovery enabled. Requires extended_profile. Use profile_id, entry id and profile_file_id from the download_url. No body. 200 private binary attachment, 401 signed out, 403 forbidden, 404 private or missing, 429 throttled."
+                  },
+                  "response": [
+                    {
+                      "name": "Download",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/profiles/{{profile_id}}/portfolio/{{portfolio_entry_id}}/files/{{profile_file_id}}"
+                      },
+                      "code": 200,
+                      "status": "OK",
+                      "header": [
+                        {
+                          "key": "Content-Disposition",
+                          "value": "attachment; filename=\"example.png\""
+                        }
+                      ],
+                      "body": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Certificates",
+              "item": [
+                {
+                  "name": "List certificates",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/certificates",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. No parameters or body. Ordered array. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/certificates"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": \"11111111-2222-4333-8444-555555555555\",\n      \"files\": [],\n      \"title\": \"Training\",\n      \"issuer\": \"University\",\n      \"date\": \"2020-01-01\",\n      \"url\": \"https://example.org/cert\"\n    }\n  ]\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Add certificates",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/certificates",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Maximum 100 entries. Require title, issuer and date (YYYY-MM-DD through today). Optional url (HTTP or HTTPS, 2048) and certificateFile (PDF, JPEG, PNG or DOCX up to 5 MiB). A new file replaces the old file. Optional removeFiles[] accepts up to 10 distinct UUIDs belonging to this item. On PHP 8.3 send multipart updates with POST and _method=PUT. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 201 Created. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"Training\",\n  \"issuer\": \"University\",\n  \"date\": \"2020-01-01\",\n  \"url\": \"https://example.org/cert\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/certificates",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"title\": \"Training\",\n  \"issuer\": \"University\",\n  \"date\": \"2020-01-01\",\n  \"url\": \"https://example.org/cert\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"Training\",\n    \"issuer\": \"University\",\n    \"date\": \"2020-01-01\",\n    \"url\": \"https://example.org/cert\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "if (pm.response.code === 201) pm.environment.set('certificates_entry_id', pm.response.json().data.id);"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "Read one certificates",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/certificates/{{certificates_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. No body. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/certificates/{{certificates_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"Training\",\n    \"issuer\": \"University\",\n    \"date\": \"2020-01-01\",\n    \"url\": \"https://example.org/cert\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Update certificates",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/certificates/{{certificates_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. Require title, issuer and date (YYYY-MM-DD through today). Optional url (HTTP or HTTPS, 2048) and certificateFile (PDF, JPEG, PNG or DOCX up to 5 MiB). A new file replaces the old file. Optional removeFiles[] accepts up to 10 distinct UUIDs belonging to this item. On PHP 8.3 send multipart updates with POST and _method=PUT. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"Updated\",\n  \"issuer\": \"University\",\n  \"date\": \"2020-01-01\",\n  \"url\": \"https://example.org/cert\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/certificates/{{certificates_entry_id}}",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"title\": \"Updated\",\n  \"issuer\": \"University\",\n  \"date\": \"2020-01-01\",\n  \"url\": \"https://example.org/cert\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"Updated\",\n    \"issuer\": \"University\",\n    \"date\": \"2020-01-01\",\n    \"url\": \"https://example.org/cert\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete certificates",
+                  "request": {
+                    "method": "DELETE",
+                    "url": "{{base_url}}/seeker/profile/certificates/{{certificates_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. No body. Removes this item and retires its managed files. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/seeker/profile/certificates/{{certificates_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Create with optional upload",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/certificates",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Require title, issuer and date (YYYY-MM-DD through today). Optional url (HTTP or HTTPS, 2048) and certificateFile (PDF, JPEG, PNG or DOCX up to 5 MiB). A new file replaces the old file. Optional removeFiles[] accepts up to 10 distinct UUIDs belonging to this item. On PHP 8.3 send multipart updates with POST and _method=PUT. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. Enable a file field and choose a local file to attach it. Example response omits uploads. 201 Created. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "title",
+                          "type": "text",
+                          "value": "Training"
+                        },
+                        {
+                          "key": "issuer",
+                          "type": "text",
+                          "value": "University"
+                        },
+                        {
+                          "key": "date",
+                          "type": "text",
+                          "value": "2020-01-01"
+                        },
+                        {
+                          "key": "certificateFile",
+                          "type": "file",
+                          "src": [],
+                          "disabled": true
+                        },
+                        {
+                          "key": "url",
+                          "value": "https://example.org/cert",
+                          "type": "text"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/certificates",
+                        "body": {
+                          "mode": "formdata",
+                          "formdata": [
+                            {
+                              "key": "title",
+                              "type": "text",
+                              "value": "Training"
+                            },
+                            {
+                              "key": "issuer",
+                              "type": "text",
+                              "value": "University"
+                            },
+                            {
+                              "key": "date",
+                              "type": "text",
+                              "value": "2020-01-01"
+                            },
+                            {
+                              "key": "certificateFile",
+                              "type": "file",
+                              "src": [],
+                              "disabled": true
+                            },
+                            {
+                              "key": "url",
+                              "value": "https://example.org/cert",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"Training\",\n    \"issuer\": \"University\",\n    \"date\": \"2020-01-01\",\n    \"url\": \"https://example.org/cert\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Replace with optional upload",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/certificates/{{certificates_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. Require title, issuer and date (YYYY-MM-DD through today). Optional url (HTTP or HTTPS, 2048) and certificateFile (PDF, JPEG, PNG or DOCX up to 5 MiB). A new file replaces the old file. Optional removeFiles[] accepts up to 10 distinct UUIDs belonging to this item. On PHP 8.3 send multipart updates with POST and _method=PUT. Use plain text. String limit is 255 characters unless specified. Optional fields allow null. Enable a file field and choose a local file to attach it. Example response omits uploads. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "_method",
+                          "type": "text",
+                          "value": "PUT"
+                        },
+                        {
+                          "key": "title",
+                          "type": "text",
+                          "value": "Training"
+                        },
+                        {
+                          "key": "issuer",
+                          "type": "text",
+                          "value": "University"
+                        },
+                        {
+                          "key": "date",
+                          "type": "text",
+                          "value": "2020-01-01"
+                        },
+                        {
+                          "key": "certificateFile",
+                          "type": "file",
+                          "src": [],
+                          "disabled": true
+                        },
+                        {
+                          "key": "url",
+                          "value": "https://example.org/cert",
+                          "type": "text"
+                        },
+                        {
+                          "key": "removeFiles[]",
+                          "type": "text",
+                          "value": "{{profile_file_id}}",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/certificates/{{certificates_entry_id}}",
+                        "body": {
+                          "mode": "formdata",
+                          "formdata": [
+                            {
+                              "key": "_method",
+                              "type": "text",
+                              "value": "PUT"
+                            },
+                            {
+                              "key": "title",
+                              "type": "text",
+                              "value": "Training"
+                            },
+                            {
+                              "key": "issuer",
+                              "type": "text",
+                              "value": "University"
+                            },
+                            {
+                              "key": "date",
+                              "type": "text",
+                              "value": "2020-01-01"
+                            },
+                            {
+                              "key": "certificateFile",
+                              "type": "file",
+                              "src": [],
+                              "disabled": true
+                            },
+                            {
+                              "key": "url",
+                              "value": "https://example.org/cert",
+                              "type": "text"
+                            },
+                            {
+                              "key": "removeFiles[]",
+                              "type": "text",
+                              "value": "{{profile_file_id}}",
+                              "disabled": true
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"title\": \"Training\",\n    \"issuer\": \"University\",\n    \"date\": \"2020-01-01\",\n    \"url\": \"https://example.org/cert\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Download certificates file",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/profiles/{{profile_id}}/certificates/{{certificates_entry_id}}/files/{{profile_file_id}}",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "description": "Session of the owner or an eligible verified employer viewing a public seeker with candidate discovery enabled. Requires extended_profile. Use profile_id, entry id and profile_file_id from the download_url. No body. 200 private binary attachment, 401 signed out, 403 forbidden, 404 private or missing, 429 throttled."
+                  },
+                  "response": [
+                    {
+                      "name": "Download",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/profiles/{{profile_id}}/certificates/{{certificates_entry_id}}/files/{{profile_file_id}}"
+                      },
+                      "code": 200,
+                      "status": "OK",
+                      "header": [
+                        {
+                          "key": "Content-Disposition",
+                          "value": "attachment; filename=\"example.png\""
+                        }
+                      ],
+                      "body": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "References",
+              "item": [
+                {
+                  "name": "List references",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/references",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. No parameters or body. Ordered array. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/references"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": \"11111111-2222-4333-8444-555555555555\",\n      \"files\": [],\n      \"name\": \"Reference\",\n      \"position\": \"Manager\",\n      \"company\": \"Company\",\n      \"phone\": \"+963900000000\",\n      \"email\": \"reference@example.com\"\n    }\n  ]\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Add references",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/references",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Maximum 100 entries. Require name, position and company. Optional phone (string, 30) and valid email (255). Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 201 Created. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Reference\",\n  \"position\": \"Manager\",\n  \"company\": \"Company\",\n  \"phone\": \"+963900000000\",\n  \"email\": \"reference@example.com\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "POST",
+                        "url": "{{base_url}}/seeker/profile/references",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"name\": \"Reference\",\n  \"position\": \"Manager\",\n  \"company\": \"Company\",\n  \"phone\": \"+963900000000\",\n  \"email\": \"reference@example.com\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"name\": \"Reference\",\n    \"position\": \"Manager\",\n    \"company\": \"Company\",\n    \"phone\": \"+963900000000\",\n    \"email\": \"reference@example.com\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "if (pm.response.code === 201) pm.environment.set('references_entry_id', pm.response.json().data.id);"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "Read one references",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/references/{{references_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. No body. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "url": "{{base_url}}/seeker/profile/references/{{references_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"name\": \"Reference\",\n    \"position\": \"Manager\",\n    \"company\": \"Company\",\n    \"phone\": \"+963900000000\",\n    \"email\": \"reference@example.com\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Update references",
+                  "request": {
+                    "method": "PUT",
+                    "url": "{{base_url}}/seeker/profile/references/{{references_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. Require name, position and company. Optional phone (string, 30) and valid email (255). Use plain text. String limit is 255 characters unless specified. Optional fields allow null. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Updated\",\n  \"position\": \"Manager\",\n  \"company\": \"Company\",\n  \"phone\": \"+963900000000\",\n  \"email\": \"reference@example.com\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ]
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/seeker/profile/references/{{references_entry_id}}",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"name\": \"Updated\",\n  \"position\": \"Manager\",\n  \"company\": \"Company\",\n  \"phone\": \"+963900000000\",\n  \"email\": \"reference@example.com\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": \"11111111-2222-4333-8444-555555555555\",\n    \"files\": [],\n    \"name\": \"Updated\",\n    \"position\": \"Manager\",\n    \"company\": \"Company\",\n    \"phone\": \"+963900000000\",\n    \"email\": \"reference@example.com\"\n  }\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete references",
+                  "request": {
+                    "method": "DELETE",
+                    "url": "{{base_url}}/seeker/profile/references/{{references_entry_id}}",
+                    "description": "Active verified seeker with a Sanctum session cookie. Run Initialize CSRF and Login Seeker. Writes require the current X-XSRF-TOKEN. Requires extended_profile. Use the exact id returned for this section and account. No body. Removes this item and retires its managed files. 200 OK. 401 unauthenticated, 403 role or account denied, 404 unavailable or missing, 419 expired CSRF on writes, 422 invalid fields, limits or attachments, 429 throttled, 503 pending profile migration. Validation failures return message and errors keyed by field."
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/seeker/profile/references/{{references_entry_id}}"
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"status\": \"success\"\n}",
+                      "_postman_previewlanguage": "json"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Avatar and CV",
+              "item": [
+                {
+                  "name": "Upload Avatar",
+                  "request": {
+                    "method": "POST",
+                    "url": "{{base_url}}/seeker/profile/avatar",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "avatar",
+                          "type": "file",
+                          "src": []
+                        }
+                      ]
+                    }
                   }
-                ]
-              }
+                },
+                {
+                  "name": "Delete Avatar",
+                  "request": {
+                    "method": "DELETE",
+                    "url": "{{base_url}}/seeker/profile/avatar",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "Arabic Resume PDF",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/seeker/profile/generate-cv?language=ar",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "View Avatar",
+                  "request": {
+                    "method": "GET",
+                    "url": "{{base_url}}/profiles/{{profile_id}}/avatar",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },

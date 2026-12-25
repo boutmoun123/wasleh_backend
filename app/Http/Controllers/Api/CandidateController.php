@@ -23,20 +23,13 @@ class CandidateController extends Controller
             if (mb_strlen($skill) > 100) {
                 return response()->json(['message' => 'Skill filter too long.'], 422);
             }
-            $query->where(function ($query) use ($skill) {
-                $query->whereJsonContains('skills', $skill);
-                if ($query->getConnection()->getDriverName() === 'sqlite') {
-                    $query->orWhereRaw("EXISTS (SELECT 1 FROM json_each(job_seeker_profiles.skills) AS skill WHERE CASE WHEN skill.type = 'object' THEN json_extract(skill.value, '$.name') END = ?)", [$skill]);
-                } else {
-                    $query->orWhereJsonContains('skills', [['name' => $skill]]);
-                }
-            });
+            $query->whereRelation('skillEntries', 'name', $skill);
         }
-        $paginator = $query->with('user:id,name')->latest()->paginate(15);
+        $paginator = $query->with(['user:id,name', 'skillEntries'])->withCount('experienceEntries')->latest()->paginate(15);
         $paginator->getCollection()->transform(function ($p) {
             return ['id' => $p->id, 'user_id' => $p->user_id, 'name' => $p->user?->name,
                 'basic_info' => array_intersect_key($p->basic_info ?? [], array_flip(['job_title_ar', 'job_title_en', 'city', 'country'])),
-                'skills' => $p->skillNames(), 'experience_count' => count($p->experience ?? [])];
+                'skills' => $p->skillNames(), 'experience_count' => $p->experience_entries_count];
             // Email, phone, private CV path, and full profile summary are intentionally omitted.
         });
 

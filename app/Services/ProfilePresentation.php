@@ -51,6 +51,9 @@ class ProfilePresentation
     /** @return array<string, mixed> */
     public function profile(JobSeekerProfile $profile, bool $includeContact = true): array
     {
+        if ($profile->sections_migrated_at) {
+            $profile->loadMissing(array_values(JobSeekerProfile::SECTIONS));
+        }
         $data = $profile->only(['basic_info', 'experience', 'education', 'preferences', 'is_public', 'show_contact']);
         foreach (['basic_info', 'experience', 'education', 'preferences'] as $section) {
             $data[$section] ??= [];
@@ -62,7 +65,7 @@ class ProfilePresentation
         $data['skill_details'] = $profile->skills ?? [];
         $data['language_details'] = $profile->languages ?? [];
         foreach (['portfolio', 'certificates'] as $section) {
-            $data[$section] = array_map(fn (array $entry): array => $this->entry($entry, $profile->id, $section), config('features.extended_profile') === true ? ($profile->$section ?? []) : []);
+            $data[$section] = array_map(fn (array $entry): array => self::entry($entry, $profile->id, $section), config('features.extended_profile') === true ? ($profile->$section ?? []) : []);
         }
         $data['references'] = array_map(function (array $entry) use ($includeContact): array {
             if (! $includeContact) {
@@ -81,7 +84,7 @@ class ProfilePresentation
     /** @param array<string, mixed> $entry
      * @return array<string, mixed>
      */
-    public function entry(array $entry, ?int $profileId = null, ?string $section = null): array
+    public static function entry(array $entry, ?int $profileId = null, ?string $section = null): array
     {
         if (isset($entry['url']) && ! Str::isUrl($entry['url'], ['http', 'https'])) {
             $entry['url'] = null;
