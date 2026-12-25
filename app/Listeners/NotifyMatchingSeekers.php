@@ -35,7 +35,7 @@ class NotifyMatchingSeekers implements ShouldQueue
         if (! $job) {
             return;
         }
-        JobSeekerProfile::with('user')->chunkById(100, function (Collection $profiles) use ($job): void {
+        JobSeekerProfile::with(['user', 'skillEntries', 'experienceEntries'])->chunkById(100, function (Collection $profiles) use ($job): void {
             foreach ($profiles as $profile) {
                 if (! $profile->user?->is_verified || ! $profile->user->is_active || $profile->user->role !== 'seeker') {
                     continue;

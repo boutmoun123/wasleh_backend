@@ -10,6 +10,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Testing\TestResponse;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
 use Tests\TestCase;
 
 class BrowserSessionTest extends TestCase
@@ -197,6 +199,66 @@ class BrowserSessionTest extends TestCase
 
         $this->withToken($token)->getJson('/api/user')->assertUnauthorized();
         $this->withToken($user->createToken('approved-native-client')->plainTextToken)->getJson('/api/user')->assertOk();
+    }
+
+    /** @param array<string,mixed> $payload */
+    #[DataProviderExternal(FrontendProfileTest::class, 'sections')]
+    public function test_browser_profile_crud_requires_csrf_for_every_write_and_preserves_data_on_rejection(string $section, array $payload): void
+    {
+        $cookies = $this->login(User::factory()->create(['role' => 'seeker', 'is_verified' => true]));
+        $url = '/api/seeker/profile/'.$section;
+        $this->browser('POST', $url, $cookies, $payload, csrf: false)->assertStatus(419);
+        $this->browser('GET', $url, $cookies)->assertOk()->assertJsonCount(0, 'data');
+
+        $created = $this->browser('POST', $url, $cookies, $payload)->assertCreated()->json('data');
+        $item = $url.'/'.$created['id'];
+        $this->browser('GET', $item, $cookies)->assertOk()->assertHeader('Cache-Control', 'no-store, private')
+            ->assertExactJson(['status' => 'success', 'data' => $created]);
+
+        $field = array_key_first($payload);
+        $payload[$field] = 'تعديل Updated';
+        $this->browser('PUT', $item, $cookies, $payload, csrf: false)->assertStatus(419);
+        $this->browser('PUT', $item, $cookies, [$field => null] + $payload)->assertUnprocessable()->assertJsonValidationErrors($field);
+        $this->browser('GET', $item, $cookies)->assertExactJson(['status' => 'success', 'data' => $created]);
+
+        $this->browser('PUT', $item, $cookies, $payload)->assertOk()->assertJsonPath('data.id', $created['id']);
+        $this->browser('DELETE', $item, $cookies, csrf: false)->assertStatus(419);
+        $this->browser('GET', $url, $cookies)->assertOk()->assertJsonCount(1, 'data')->assertJsonPath("data.0.$field", 'تعديل Updated');
+        $this->browser('DELETE', $item, $cookies)->assertOk();
+        $this->browser('GET', $item, $cookies)->assertNotFound();
+        $this->browser('GET', $url, $cookies)->assertOk()->assertJsonCount(0, 'data');
+    }
+
+    /** @return array<string,array{string,array<string,mixed>}> */
+    public static function profileSingletons(): array
+    {
+        return [
+            'basic-info' => ['basic-info', ['cvName' => 'Resume', 'titleAr' => 'مهندس', 'titleEn' => 'Engineer', 'jobType' => 'remote']],
+            'summary' => ['summary', ['summaryAr' => 'تطوير', 'summaryEn' => 'Development']],
+            'preferences' => ['preferences', ['preferences' => ['city' => 'Riyadh', 'alerts' => true, 'job_type' => 'hybrid']]],
+            'privacy' => ['privacy', ['is_public' => true, 'show_contact' => true]],
+        ];
+    }
+
+    /** @param array<string,mixed> $payload */
+    #[DataProvider('profileSingletons')]
+    public function test_browser_profile_singletons_reject_missing_csrf_invalid_data_and_other_roles(string $section, array $payload): void
+    {
+        $url = '/api/seeker/profile/'.$section;
+        $this->browser('GET', $url)->assertUnauthorized();
+        $seeker = $this->login(User::factory()->create(['role' => 'seeker', 'is_verified' => true]));
+        $initial = $this->browser('GET', $url, $seeker)->assertOk()->json();
+        $this->browser('PUT', $url, $seeker, $payload, csrf: false)->assertStatus(419);
+        $this->browser('PUT', $url, $seeker)->assertUnprocessable();
+        $this->browser('GET', $url, $seeker)->assertExactJson($initial);
+
+        $this->browser('PUT', $url, $seeker, $payload)->assertOk()->assertJsonPath('status', 'success');
+        $this->browser('GET', $url, $seeker)->assertOk()->assertJson(['data' => $payload]);
+        $other = $this->login(User::factory()->create(['role' => 'seeker', 'is_verified' => true]));
+        $this->browser('GET', $url, $other)->assertOk()->assertExactJson($initial);
+        $employer = $this->login(User::factory()->create(['role' => 'employer', 'is_verified' => true]));
+        $this->browser('GET', $url, $employer)->assertForbidden();
+        $this->browser('PUT', $url, $employer, $payload)->assertForbidden();
     }
 
     /** @return array<string, string> */

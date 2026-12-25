@@ -147,8 +147,8 @@ class AtsCvAnalyzer
     private function flattenEntries(array $entries): string
     {
         $values = [];
-        array_walk_recursive($entries, function (mixed $value) use (&$values): void {
-            if (is_scalar($value)) {
+        array_walk_recursive($entries, function (mixed $value, int|string $key) use (&$values): void {
+            if ($key !== 'id' && is_scalar($value)) {
                 $values[] = (string) $value;
             }
         });

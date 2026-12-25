@@ -56,7 +56,7 @@ class ApplicationController extends Controller
     public function applicants(Request $request, JobPost $job): JsonResponse
     {
         abort_unless($request->user()->company && $job->company_id === $request->user()->company->id, 403);
-        $apps = $job->applications()->with(['seeker:id,name', 'seeker.seekerProfile'])->orderByDesc('match_score')->paginate(25);
+        $apps = $job->applications()->with(['seeker:id,name', 'seeker.seekerProfile.skillEntries'])->orderByDesc('match_score')->paginate(25);
         // Never accidentally serialize email/phone: load seeker name only, then explicitly select public data.
         $apps->getCollection()->transform(function (Application $app) {
             $p = $app->seeker?->seekerProfile;

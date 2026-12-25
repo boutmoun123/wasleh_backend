@@ -3,14 +3,17 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ProfileSectionRequest;
 use App\Models\JobSeekerProfile;
 use App\Services\AtsCvAnalyzer;
 use App\Services\CvParser;
 use App\Services\PrivateUploads;
+use App\Services\ProfileEntries;
 use App\Services\ProfilePresentation;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use InvalidArgumentException;
@@ -31,46 +34,39 @@ class ProfileController extends Controller
         return response()->json(['status' => 'success', 'data' => $presentation->profile($p)]);
     }
 
-    public function updateSection(Request $request, string $section): JsonResponse
+    public function showSection(Request $request, string $singleton): JsonResponse
     {
-        if (! in_array($section, ['basic-info', 'skills', 'experience', 'education', 'languages', 'preferences', 'privacy'], true)) {
-            return response()->json(['status' => 'error', 'message' => 'Unknown profile section.'], 404);
-        }
-        $rules = match ($section) {
-            'basic-info' => [
-                'first_name' => ['required', 'string', 'max:100'], 'last_name' => ['nullable', 'string', 'max:100'],
-                'country' => ['nullable', 'string', 'max:100'], 'city' => ['nullable', 'string', 'max:100'],
-                'gender' => ['nullable', Rule::in(['male', 'female', 'other', 'prefer_not_to_say'])],
-                'job_title_ar' => ['required', 'string', 'max:255'], 'job_title_en' => ['nullable', 'string', 'max:255'],
-                'summary_ar' => ['nullable', 'string', 'max:3000'], 'summary_en' => ['nullable', 'string', 'max:3000'],
-            ],
-            'skills' => ['skills' => ['required', 'array', 'max:100'], 'skills.*' => ['required', 'string', 'max:100']],
-            'experience' => ['experience' => ['required', 'array', 'max:40'], 'experience.*.title' => ['required', 'string', 'max:255'],
-                'experience.*' => ['required', 'array:title,company,years,start_date,end_date,description,achievements'],
-                'experience.*.company' => ['nullable', 'string', 'max:255'], 'experience.*.years' => ['required', 'numeric', 'min:0', 'max:70'],
-                'experience.*.start_date' => ['nullable', 'date_format:Y-m'], 'experience.*.end_date' => ['nullable', 'date_format:Y-m'],
-                'experience.*.description' => ['nullable', 'string', 'max:2000'],
-                'experience.*.achievements' => ['nullable', 'array', 'max:10'],
-                'experience.*.achievements.*' => ['string', 'max:300']],
-            'education' => ['education' => ['required', 'array', 'max:30'], 'education.*.degree' => ['required', 'string', 'max:255'],
-                'education.*' => ['required', 'array:degree,institution,field,year'],
-                'education.*.institution' => ['nullable', 'string', 'max:255'], 'education.*.field' => ['nullable', 'string', 'max:255'],
-                'education.*.year' => ['nullable', 'integer', 'between:1950,2100']],
-            'languages' => ['languages' => ['required', 'array', 'max:30'], 'languages.*' => ['required', 'string', 'max:100']],
-            'preferences' => ['preferences' => ['required', 'array:'.implode(',', JobSeekerProfile::PREFERENCE_KEYS)], 'preferences.city' => ['nullable', 'string', 'max:100'],
-                'preferences.job_title' => ['nullable', 'string', 'max:255'], 'preferences.min_salary' => ['nullable', 'integer', 'min:0'],
-                'preferences.alerts' => ['nullable', 'boolean'], 'preferences.job_type' => ['nullable', Rule::in(['onsite', 'remote', 'hybrid'])],
-                'preferences.employment_type' => ['nullable', Rule::in(['full_time', 'part_time', 'contract', 'internship'])]],
-            'privacy' => ['is_public' => ['required', 'boolean'], 'show_contact' => ['required', 'boolean']],
+        $profile = $this->profile($request)->refresh();
+        $basic = $profile->basic_info ?? [];
+        $data = match ($singleton) {
+            'basic-info' => $basic,
+            'summary' => ['summaryAr' => $basic['summary_ar'] ?? $basic['summaryAr'] ?? null, 'summaryEn' => $basic['summary_en'] ?? $basic['summaryEn'] ?? null],
+            'preferences' => ['preferences' => $profile->allowedPreferences()],
+            'privacy' => $profile->only(['is_public', 'show_contact']),
         };
-        $data = $request->validate($rules);
-        $p = $this->profile($request);
-        if ($section === 'privacy') {
-            $p->fill($data);
+
+        return response()->json(['status' => 'success', 'data' => $data]);
+    }
+
+    public function updateSection(ProfileSectionRequest $request, string $section, ProfileEntries $entries): JsonResponse
+    {
+        $data = $request->validated();
+        if (isset(JobSeekerProfile::SECTIONS[$section])) {
+            $entries->replace($request->user(), $section, $data[$section]);
         } else {
-            $p->{str_replace('-', '_', $section)} = $section === 'basic-info' ? $data : $data[$section];
+            $profile = $this->profile($request);
+            DB::transaction(function () use ($profile, $section, $data): void {
+                $profile = JobSeekerProfile::whereKey($profile->id)->lockForUpdate()->firstOrFail();
+                if ($section === 'privacy') {
+                    $profile->fill($data);
+                } elseif ($section === 'preferences') {
+                    $profile->preferences = $data['preferences'];
+                } else {
+                    $profile->mergeBasicInfo($data);
+                }
+                $profile->save();
+            });
         }
-        $p->save();
 
         return response()->json(['status' => 'success', 'message' => 'تم حفظ القسم بنجاح.']);
     }
@@ -131,7 +127,7 @@ class ProfileController extends Controller
         if (! class_exists(Pdf::class)) {
             return response()->json(['message' => 'Install barryvdh/laravel-dompdf.'], 503);
         }
-        $p = $this->profile($request);
+        $p = $this->profile($request)->load(array_values(JobSeekerProfile::SECTIONS));
         $data = $request->validate(['language' => ['nullable', Rule::in(['ar', 'en'])]]);
         $pdf = Pdf::loadView('cv.profile', ['user' => $request->user(), 'profile' => $p, 'language' => $data['language'] ?? 'en']);
 

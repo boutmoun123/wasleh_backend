@@ -2,6 +2,8 @@
 
 The original assessment references `Login.jsx`, `Navbar.jsx`, `Portfolio.jsx`, and `Certificates.jsx`. The React app, its production build, and its lockfile are absent from this workspace. Apply and verify these changes in the SPA repository before releasing the updated API.
 
+See [profile integration changes](FRONTEND_PROFILE_CHANGES.md) for section routes, entry IDs, field compatibility and attachment updates.
+
 ## Session and API client
 
 - Remove `auth_token` reads and writes in `Login.jsx`, `Navbar.jsx`, route guards, API interceptors, and any other auth store. Clear the legacy key and any additional authentication keys found in the SPA during migration. Remove bearer-header injection. Browser login and OTP verification now return user information and a session cookie.
